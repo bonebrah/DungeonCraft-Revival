@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Copyright (c) 2026 Dungeon Craft contributors.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
@@ -139,7 +140,7 @@ inline CWinApp* AfxGetApp() { return CWinApp::Current(); }
 inline HINSTANCE AfxGetInstanceHandle() { return ::GetModuleHandleW(nullptr); }
 inline HINSTANCE AfxGetResourceHandle() { return AfxGetInstanceHandle(); }
 inline int AfxMessageBox(const char* text, UINT type=MB_OK, UINT=0) {
-  return ::MessageBoxA(AfxGetMainWnd()->GetSafeHwnd(), text, "Dungeon Craft", type);
+  return ::MessageBoxA(AfxGetMainWnd()->GetSafeHwnd(), text, "Dungeon Craft Revival", type);
 }
 
 class CDataExchange {

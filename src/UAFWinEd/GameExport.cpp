@@ -1,6 +1,8 @@
+// Modified 2026-12-21 for Dungeon Craft Revival export branding and companion verification.
 // Copyright (c) 2026 Dungeon Craft contributors.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include "../Shared/DcrVersion.h"
 #include <windows.h>
 #include <objbase.h>
 
@@ -423,11 +425,11 @@ PlayerBuild InspectPlayer(const CString& path)
   const char *hex = "0123456789abcdef";
   if (build.revision.Left(40).SpanIncluding(hex).GetLength() != 40 ||
       (size != 40 && (build.revision.Mid(40,7) != "+local." || build.revision.Mid(47).SpanIncluding(hex).GetLength() != 64)))
-    Fail("Install the companion DungeonCraft.exe from a current native build in the editor's TemplateDesign.dsn folder. This player has no recognized source revision and audio contract.");
+    Fail("Install the companion DungeonCraftRevival.exe from a current DCR build in the editor's TemplateDesign.dsn folder. This player has no recognized source revision and audio contract.");
 
-  if (build.revision != "88de04775ff7b1a3cd67fb97c960c22fa1ca13b8" ||
+  if (build.revision != "f6c0583d185c89af2af0b209f1a42cc057859372+local.c41da138f7eae4661e5087ab9d5182141f8e7bc79d891883279ca5d18f59e7ce" ||
       !build.profileRecorded || build.moviePlayback || build.dynamicRuntime)
-    Fail("Install the verified LLVM-MinGW player and its SDL3.dll in TemplateDesign.dsn.");
+    Fail("Install the verified Dungeon Craft Revival Player and its SDL3.dll in TemplateDesign.dsn.");
 
   return build;
 }
@@ -450,7 +452,7 @@ void Manifest(Staging& stage, const Options& o, const PlayerBuild& build)
 
 
 
-  std::string m = "{\n  \"format\": 2,\n  \"game\": "+Quote(o.gameName)+",\n  \"executable\": "+Quote(o.executableName)+
+  std::string m = "{\n  \"format\": 2,\n  \"productName\": \"" DCR_PRODUCT "\",\n  \"productVersion\": \"" DCR_VERSION "\",\n  \"game\": "+Quote(o.gameName)+",\n  \"executable\": "+Quote(o.executableName)+
     ",\n  \"engineSourceRevision\": "+Quote(build.revision.Left(40))+",\n  \"engineBuildStamp\": "+Quote(build.revision)+profile+
     ",\n  \"sourceDistribution\": \"When redistributing the GPL player, accompany it with the exact corresponding source, local changes, linked dependency sources, configuration and build scripts. See Notices/LICENSE.txt and THIRD_PARTY_NOTICES.md. The source revision and payload hash identify this binary; a manifest alone does not supply source.\","
     "\n  \"systemFonts\": \"The game uses Windows-installed typefaces selected by the saved game and its configuration. Review any separately shipped fonts individually.\","
@@ -459,7 +461,7 @@ void Manifest(Staging& stage, const Options& o, const PlayerBuild& build)
     "\n  \"selection\": \"All runtime Resources, including dynamically named media. Authoring, tool, source, backup and test artifacts are excluded. Data contains recognized native runtime files. Saves contains only the starting content selected above.\","
     "\n  \"commercialClearance\": \"Pending component and content review before distribution.\","
     "\n  \"components\": ["
-    "\n    {\"name\":\"Dungeon Craft Win32 player\",\"review\":\"GPL-2.0-or-later core; provide matching corresponding source and review all linked components. See Notices.\"},"
+    "\n    {\"name\":\"Dungeon Craft Revival Player\",\"review\":\"GPL-2.0-or-later core; provide matching corresponding source and review all linked components. See Notices.\"},"
 
     "\n    {\"name\":\"SDL 3.4.22\",\"delivery\":\"SDL3.dll\",\"notice\":\"Notices/SDL-LICENSE.txt\"},"
     "\n    {\"name\":\"LLVM libc++, libc++abi, libunwind, compiler-rt and MinGW-w64 startup\",\"delivery\":\"linked\",\"notice\":\"Notices/THIRD_PARTY_NOTICES.md\"},"
@@ -558,9 +560,9 @@ bool Publish(const Options& o, CString& packageDir, CString& error)
     stage.Notice("DC_EXPORT_BUILTINS", "LLVM-compiler-rt-LICENSE.TXT");
     stage.Notice("DC_EXPORT_MINGW", "LLVM-MinGW-target-COPYING.txt");
     stage.Notice("DC_EXPORT_MINGWCRT", "LLVM-MinGW-target-COPYING.MinGW-w64-runtime.txt");
-    stage.Copy(player, o.executableName, "player", "editor's verified LLVM-MinGW player");
-    if (stage.records.back().hash.CompareNoCase("63b66ec52634b6109b2f4b76301cbb73ffcb14956eed61c584a2bb7b78282355"))
-      Fail("The companion player does not match the verified LLVM-MinGW build. Re-extract the editor kit.");
+    stage.Copy(player, o.executableName, "player", "Dungeon Craft Revival Editor companion");
+    if (stage.records.back().hash.CompareNoCase("2e5d257e4eab5c692f760801ba3a8d6f8b3013576298d4fc04001985945cf3af"))
+      Fail("The companion player does not match the verified Dungeon Craft Revival build. Re-extract the editor kit.");
     CString runtime = Join(player.Left(player.ReverseFind('\\')), "SDL3.dll");
     stage.Copy(runtime, "SDL3.dll", "runtime", "SDL 3.4.22 x86");
     if (stage.records.back().hash.CompareNoCase("60ca56ab31709c5f764ca5fe722be09300f1c3f592679826566144b479e581de"))

@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Copyright (c) 2026 Dungeon Craft continuation contributors.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
@@ -71,7 +72,7 @@ private:
     failed_ = true;
     WriteDebugString("SDL3 player rendering failed: %s\n", dc_sdl_error_v1());
     MessageBoxA(window, "SDL3 could not render the game. See UafErr_Engine.txt for details.",
-                "Dungeon Craft player", MB_OK | MB_ICONERROR);
+                "Dungeon Craft Revival Player", MB_OK | MB_ICONERROR);
     PostMessage(window, WM_CLOSE, 0, 0);
   }
 

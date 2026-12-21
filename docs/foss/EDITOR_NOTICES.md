@@ -1,4 +1,6 @@
-# Dungeon Craft native editor notices
+# Dungeon Craft Revival Editor v1.0.1 notices
+
+Dungeon Craft Revival (DCR) independently continues the original open-source Dungeon Craft project. Use the corresponding source for the specific DCR build you distribute.
 
 The editor combines the Dungeon Craft authoring and data code with the independent Win32 control and application implementations in `src/foss/editor` and the shared compatibility layer. The original source copyrights and the GPL-2.0-or-later notices apply. See LICENSE.txt, COPYING.LIB.txt and THIRD_PARTY_NOTICES.md for the project, shared data, regular expression and runtime notices.
 

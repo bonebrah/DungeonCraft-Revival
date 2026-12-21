@@ -1,3 +1,4 @@
+// Modified 2026-12-21 to distinguish DCR product identity from legacy format versions.
 /******************************************************************************
 * Filename: VersionDlg.cpp
 * Copyright (c) 2000, UAF Development Team (email CocoaSpud@hotmail.com)
@@ -71,7 +72,7 @@ END_MESSAGE_MAP()
 void VersionDlg::OnUpdateVersion() 
 {
 	SetGameVersion(globalData,PRODUCT_VER);
-	m_VersionText.Format("Design \"%s\" version = %4.7f", 
+	m_VersionText.Format("Design \"%s\" format %.7g",
                         GetDesignName(globalData), GetGameVersion(globalData));
 	UpdateData(FALSE);
 }

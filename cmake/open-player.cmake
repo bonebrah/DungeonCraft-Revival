@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # The Win32 user interface uses the same logical game loop as the native reference.
 enable_language(RC)
-set(player_revision "88de04775ff7b1a3cd67fb97c960c22fa1ca13b8")
+set(player_revision "f6c0583d185c89af2af0b209f1a42cc057859372+local.c41da138f7eae4661e5087ab9d5182141f8e7bc79d891883279ca5d18f59e7ce")
 file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/dc-engine-source.txt" CONTENT "@player_revision@")
 set_property(SOURCE src/UAFWin/Dungeon.rc APPEND PROPERTY OBJECT_DEPENDS
   "${CMAKE_CURRENT_BINARY_DIR}/dc-engine-source.txt")
@@ -86,7 +86,8 @@ option(DC_OPEN_LINK_TRACE "Record LLVM input archives and extracted members" OFF
 if(DC_OPEN_LINK_TRACE)
   target_link_options(DungeonCraftOpen PRIVATE -Wl,--verbose)
 endif()
-target_link_options(DungeonCraftOpen PRIVATE "-Wl,-Map,$<TARGET_FILE_DIR:DungeonCraftOpen>/DungeonCraftOpen.map")
+set_target_properties(DungeonCraftOpen PROPERTIES OUTPUT_NAME "DungeonCraftRevival")
+target_link_options(DungeonCraftOpen PRIVATE "-Wl,-Map,$<TARGET_FILE_DIR:DungeonCraftOpen>/DungeonCraftRevival.map")
 add_custom_command(TARGET DungeonCraftOpen POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
   "$<TARGET_FILE:SDL3::SDL3-shared>" "$<TARGET_FILE_DIR:DungeonCraftOpen>" VERBATIM)
 

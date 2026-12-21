@@ -1,5 +1,6 @@
 /******************************************************************************
 * Filename: MainFrm.cpp
+* Modified 2026-12-21: use the Revival player name and keep legacy playtesting local to the design.
 * Modified 2026-11-25: choose Open and Save As folders with the Windows common item dialog.
 * Modified 2026-11-25: group native authoring commands in a DPI-sized, labeled toolbar.
 * Modified 2026-11-25: preserve the draft while validating and exporting a whole game.
@@ -23,6 +24,7 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 ******************************************************************************/
 
+#include "../Shared/DcrVersion.h"
 #include "..\Shared\stdafx.h"
 //#include "..\Shared\Version.h"
 #include "resource.h"
@@ -2093,6 +2095,19 @@ void CrossReferenceIconPool(CR_LIST *pCRList)
 }
 
 
+static constexpr char playerFilename[] = "DungeonCraftRevival.exe";
+
+// An older design may ship its own player. Keep this fallback local to Test
+// Saved Design. Export must always use the verified Revival template player.
+static CString DesignTestPlayer()
+{
+  const CString folder = rte.ExecutableDir();
+  const CString current = folder + playerFilename;
+  if (FileExists(current)) return current;
+  const CString legacy = folder + "DungeonCraft.exe";
+  return FileExists(legacy) ? legacy : current;
+}
+
 void CMainFrame::OnValidateGame() { ReviewAdventure(false); }
 void CMainFrame::OnExportGame() { ReviewAdventure(true); }
 
@@ -2124,13 +2139,13 @@ void CMainFrame::ReviewAdventure(bool exporting)
     {
       GameExport::Options options;
       options.designDir = rte.DesignDir();
-      options.playerPath = ede.TemplateDir() + "DungeonCraft.exe";
+      options.playerPath = ede.TemplateDir() + playerFilename;
       options.gameName = globalData.designName;
-      options.executableName = "DungeonCraft.exe";
+      options.executableName = playerFilename;
       ChooseGamePackage(*this, options, output);
     }
   }
-  if (!output.IsEmpty()) MsgBoxInfo("Exported game folder:\n" + output, "Export complete");
+  if (!output.IsEmpty()) MsgBoxInfo("Exported game folder:\n" + output, DCR_IDENTIFICATION " - Export complete");
   if (requestedLevel >= 0) ShowLevelPicker(requestedLevel);
 }
 
@@ -2223,7 +2238,7 @@ void CMainFrame::OnValidateDesign()
 void CMainFrame::OnGameVersion() 
 {
 	VersionDlg dlg;
-	dlg.m_VersionText.Format("Game Version = %4.7f",globalData.version);
+	dlg.m_VersionText.Format("Design format %.7g",globalData.version);
 	dlg.DoModal();
   flushOldImages();
 }
@@ -2364,7 +2379,7 @@ void CMainFrame::OnGlobalTestsaveddesign()
   char workDir[_MAX_PATH+1];
 
 
-  appName = rte.ExecutableDir() + "DungeonCraft.exe";
+  appName = DesignTestPlayer();
   GetDesignPath(workDir);
   if (workDir[strlen(workDir)-1] == '\\')
     workDir[strlen(workDir)-1] = '\0';
@@ -2419,9 +2434,9 @@ void CMainFrame::OnGlobalTestsaveddesign()
   if (IS_MODIFIED)
   {
     CString temp;
-    temp.Format("Do you want to run the game engine using\n\n"
+    temp.Format("Do you want to test this saved design using\n\n"
                 "  Design: %s\n"
-                "  Engine: %s\n\nMake sure your design is saved!",
+                "  Player: %s\n\nMake sure your design is saved!",
                 workDir, appName);
               
     int result = MsgBoxYesNo(temp, "About to run external program");
@@ -2484,7 +2499,7 @@ void CMainFrame::OnGlobalTestsaveddesignfromstart()
   char workDir[_MAX_PATH+1];
 
   char designDir[_MAX_PATH+1];
-  appName = rte.ExecutableDir() + "DungeonCraft.exe";
+  appName = DesignTestPlayer();
   strcpy(designDir, rte.DesignDir());
   if (designDir[strlen(designDir)-1] == '\\')
     designDir[strlen(designDir)-1] = '\0';
@@ -2502,9 +2517,9 @@ void CMainFrame::OnGlobalTestsaveddesignfromstart()
   si.dwFlags = STARTF_FORCEONFEEDBACK;
 
   CString temp;
-  temp.Format("Do you want to run the game engine using\n\n"
+  temp.Format("Do you want to test this saved design using\n\n"
               "  Design:\n   %s\n\n"
-              "  Engine:\n   %s\n\nMake sure your design is saved!",
+              "  Player:\n   %s\n\nMake sure your design is saved!",
               workDir, appName);
               
   int result = MsgBoxYesNo(temp, "About to run external program");
@@ -2567,7 +2582,7 @@ void CMainFrame::OnHomepage()
 {
   ShellExecute(this->m_hWnd, 
     "open",
-    "http://uaf.sourceforge.net", 
+    "https://github.com/bonebrah/DungeonCraft-Revival",
     NULL, NULL, SW_SHOW);	
 }
 

@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: Mainfrm.cpp
@@ -90,7 +91,7 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 
 
   cs.lpszClass = winClassName;
-  cs.lpszName = "Dungeon Craft";
+  cs.lpszName = "Dungeon Craft Revival Player";
   cs.style = WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_CLIPSIBLINGS;
   cs.dwExStyle &= ~WS_EX_TOPMOST;
   return TRUE;

@@ -1,3 +1,4 @@
+// Modified 2026-12-21 to distinguish DCR product identity from legacy format versions.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: RunEvent.cpp
@@ -24,6 +25,7 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 ******************************************************************************/
+#include "../Shared/DcrVersion.h"
 #include "..\Shared\stdafx.h"
 
 #include "externs.h"
@@ -1303,7 +1305,7 @@ void SPLASH_DATA::OnInitialEvent(void)
     mScreens = &(globalData.creditsData);  // If it's not the intro, it's the outro, so use those title screens instead
 
   if (intro)
-    GameVersionInfo.Format("Ver %01.7f", ENGINE_VER);
+    GameVersionInfo = DCR_IDENTIFICATION;
   currPos = ((TITLE_SCREEN_DATA*)mScreens)->Titles.GetHeadPosition();
   if ((currPos==NULL)||(!LoadNextScreen()))
   {
@@ -1440,7 +1442,11 @@ void SPLASH_DATA::OnDraw(void)
       /* prs 20191220
       GraphicsMgr.DrawFont(VersionText_x, VersionText_y, GameVersionInfo, globalData.WhiteFont, FALSE, FALSE, FALSE);      GraphicsMgr.DrawFont(VersionText_x, VersionText_y, GameVersionInfo, globalData.WhiteFont, FALSE, FALSE, FALSE);
       */
-      GraphicsMgr.DrawFont(VersionText_x, VersionText_y, 
+      // Older layouts often reserve only enough room for the short numeric label.
+      // Keep the configured anchor unless it clips the longer product name.
+      const int width = GraphicsMgr.GetTextWidth(GameVersionInfo, GameVersionInfo.GetLength());
+      const int x = min(VersionText_x, max(0, SCREEN_WIDTH - width - 1));
+      GraphicsMgr.DrawFont(x, VersionText_y,
                            0, whiteColor,
                            GameVersionInfo, 
                            globalData.fontLib.GetFont(0, whiteColor, FALSE), // No color escapes

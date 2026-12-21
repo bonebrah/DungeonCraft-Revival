@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Copyright (c) 2026 Dungeon Craft continuation contributors.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "../../Shared/StdAfx.h"
@@ -104,7 +105,7 @@ BOOL CFrameWnd::CreateFrame(UINT resource) {
   if (!menu) return FALSE;
   CREATESTRUCTA c{};
   c.hMenu=menu; c.hInstance=wc.hInstance; c.x=CW_USEDEFAULT; c.cx=900; c.cy=680;
-  c.lpszClass=frameClass; c.lpszName="Dungeon Craft Design Editor"; c.style=WS_OVERLAPPEDWINDOW;
+  c.lpszClass=frameClass; c.lpszName="Dungeon Craft Revival Editor"; c.style=WS_OVERLAPPEDWINDOW;
   if (!PreCreateWindow(c)) { ::DestroyMenu(menu);return FALSE; }
   accelerators_=LoadAcceleratorsA(c.hInstance,MAKEINTRESOURCEA(resource));
   if (!::CreateWindowExA(c.dwExStyle,c.lpszClass,c.lpszName,c.style,c.x,c.y,c.cx,c.cy,
@@ -250,7 +251,7 @@ bool CUAFWinEdApp::CreateEditorWorkspace() {
 }
 
 int WINAPI WinMain(HINSTANCE,HINSTANCE,LPSTR arguments,int show) {
-  crash_diagnostics::Install(L"DungeonCraftEditor");
+  crash_diagnostics::Install(L"DungeonCraftRevivalEditor");
   CWinApp::Current()=&theApp;
   theApp.m_lpCmdLine=arguments; theApp.m_nCmdShow=show;
   bool ready=theApp.InitInstance()!=FALSE;

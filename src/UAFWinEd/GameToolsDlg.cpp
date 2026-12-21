@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Dungeon Craft contributors.
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Modified 2026-12-21: identify the Revival editor in validation summaries.
 // Modified 2026-11-25: select export destinations with the Windows common item dialog.
+#include "../Shared/DcrVersion.h"
 #include "..\Shared\stdafx.h"
 #include "UAFWinEd.h"
 #include "GlobalData.h"
@@ -49,7 +51,7 @@ protected:
       if (row.severity == Severity::Warning) ++warnings;
     }
     CString summary;
-    summary.Format("%d errors, %d warnings, %u informational findings.%s", errors, warnings,
+    summary.Format(DCR_IDENTIFICATION " - %d errors, %d warnings, %u informational findings.%s", errors, warnings,
                    (unsigned)(rows.size()-errors-warnings),
                    exporting && errors ? "  Correct the errors before exporting." : "");
     SetDlgItemText(IDC_GV_SUMMARY, summary);

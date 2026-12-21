@@ -1,3 +1,4 @@
+// Modified 2026-12-21 to distinguish replay format from the DCR product version.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: CProcinp.cpp
@@ -1703,9 +1704,9 @@ bool PLAYBACKFILE::m_ProcessCommand(char *line)
     if (strcmp(version, fields[1]) != 0)
     {
       CString msg;
-      msg.Format("The recording was created with version:\n"
+      msg.Format("The recording uses replay format:\n"
                   "%s\n"
-                  "but the current runtime engine is:\n"
+                  "but this player expects replay format:\n"
                   "%s\n\n"
                   "Things may not work very well.",fields[1], version);
       MsgBoxInfo(msg, "Warning");

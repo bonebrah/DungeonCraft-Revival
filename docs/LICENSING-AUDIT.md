@@ -1,4 +1,8 @@
-# Release licensing and verification
+# Dungeon Craft Revival · Release licensing and verification
+
+This record covers the [original v1.0.0 distribution](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0) of this fork. Its inventories and package checks use the original filenames and hashes. DCR v1.0.1 is a source-only update. If you distribute a build, provide the matching corresponding source and verify the files you ship. [Distribution guidance](DISTRIBUTION.md)
+
+## Original audit
 
 The completed RC3 audit reviewed the source tree, corresponding source (including nested archives), portable editor kit, standalone games and the linked inputs for the distributed editor, player and SDL runtime. Its final review found no outstanding material distribution blocker within this scope. Licensing conclusions depend on the retained upstream terms and attribution. Automated detections alone do not establish permission to use an asset.
 
@@ -13,7 +17,7 @@ The completed RC3 audit reviewed the source tree, corresponding source (includin
 | Code and asset notices | The JSON header has separately licensed contributions. The range-v3, UTF-8, zlib iostream and GCC PBDS notices accompany the corresponding source. The selected MinGW source includes the applicable LGPL 2.1 license attachment for headers. Preserve the runtime supplement, original notices and game-specific grants when redistributing. [Notices](license-audit/notices) · [Original and runtime notices](foss/upstream-notices) |
 | REUSE | REUSE 6.3.0 found copyright and licensing information for all 497 eligible files in the final source tree under Specification 3.3. The documentation screenshots have their own CC BY-SA 3.0 attribution. The earlier curated RC3 source snapshot passed its check for all 491 eligible files. The prior audit of the accepted source recorded 529/529 eligible Git files and 530/530 public source ZIP files with both copyright and license metadata under REUSE Specification 3.3. The portable, player and combined corresponding-source distributions include separately licensed media, vendor archives and generated data and did not pass a whole-package REUSE lint. Their own notices remain applicable. |
 | Component inventory | Syft 1.57.2 and CycloneDX CLI 0.33.1 were used for the accepted inventory and schema validation. The player and portable SBOMs record detected packages. The reviewed 39-component graph adds linked runtimes, build tools, libraries, sources and media; its aggregate is explicitly incomplete. [Player SBOM](sbom/Player.cdx.json) · [Editor kit SBOM](sbom/Portable.cdx.json) · [Reviewed graph](sbom/RC3-reviewed.cdx.json) |
-| Source correspondence | An independent offline build from the corresponding source reproduced the three release binaries. The publisher retained their byte hashes and the source needed to reproduce them. [Build instructions and binary hashes](BUILD.md) |
+| Source correspondence | An independent offline build from the corresponding source reproduced the three release binaries. The publisher retained their byte hashes and the source needed to reproduce them. [Build instructions and binary hashes](BUILD.md#reproduce-the-original-v100-release) |
 
 These counts describe the accepted RC3 audit inputs. Public release preparation selected the build inputs and required notices, curated documentation, and removed operational logs and timing metadata. The two Syft SBOMs retain their detected runtime inventory; optional scanner wall-clock timestamps and random document serial numbers have been omitted. The release receipt accompanying the ZIPs identifies the public tree and normalized archives. Original notices, authorship and required dates are preserved. Source and binary build stamps remain usable independently of the new public Git history.
 
@@ -42,4 +46,4 @@ After an offline build from the selected corresponding-source inputs, inspect th
 python -B scripts/license-audit/verify_sdl_build.py C:\DC\Build\sdl-runtime C:\DC\Tools C:\DC\SourcePackage\Dependency-Source\SDL3-3.4.22-Windows-source.tar.gz C:\DC\Results\sdl.json C:\DC\Results\sdl-traces.zip
 ```
 
-The automated host tests and the maintainer's separately reported manual Sandbox acceptance are documented in the release notes. [Release notes](RELEASE-NOTES.md)
+The automated host tests and the maintainer's separately reported manual Sandbox acceptance are documented in the release notes. [Release notes](RELEASE-NOTES.md#dungeon-craft-100)

@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: Spell.cpp
@@ -10498,7 +10499,7 @@ SPELL_ID SPELL_DATA_TYPE::FindPreVersionSpellNamesSpellID(int preSpellNameKey) c
   };
   MsgBoxInfo("Searching for a Spell that was defined by its 'key'.  We lost that information "
              "at about version 0.998101 of the editor.  If this is a problem for you, please "
-             "contact the DC development team for help.");
+             "contact the Dungeon Craft Revival maintainers for help.");
   return SPELL_ID();
 }
 #endif

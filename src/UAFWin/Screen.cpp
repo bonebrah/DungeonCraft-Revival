@@ -1,3 +1,4 @@
+// Modified 2026-12-21 to distinguish DCR product identity from legacy format versions.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: Screen.cpp
@@ -18,6 +19,7 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 ******************************************************************************/
 
+#include "../Shared/DcrVersion.h"
 #include "..\shared\stdafx.h"
 
 
@@ -465,9 +467,8 @@ void UpdateStartScreen(const SELECTION_PAGE_FORMAT *format, int fontNumber)
   CString DesignVersionInfo;
   if ((format == NULL) || (format->Title_x <= 0))
   {
-    DesignVersionInfo.Format("%s  ver %01.6f",
-      globalData.designName,
-      ((float)globalData.version));
+    DesignVersionInfo = globalData.designName;
+    DesignVersionInfo += "  DCR v" DCR_VERSION;
       // determine coords for top/center of screen
       if ((dsgnVerX >= 0) && (dsgnVerY >= 0))
       {

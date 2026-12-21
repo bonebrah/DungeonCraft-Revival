@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Copyright (c) 2026 Dungeon Craft continuation contributors.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "../compat/OpenPlatform.h"
@@ -192,7 +193,7 @@ INT_PTR CALLBACK CDialog::DialogEntry(HWND window,UINT msg,WPARAM wp,LPARAM lp){
     ::SetWindowLongPtrA(window,DWLP_USER,reinterpret_cast<LONG_PTR>(self));
     ::SetPropA(window,objectProperty,self);
     if(!loadInitialChoices(window,self->resource_)){
-      ::MessageBoxA(window,"The editor could not load the initial choices for this dialog.","Dungeon Craft",MB_ICONERROR);
+      ::MessageBoxA(window,"The editor could not load the initial choices for this dialog.","Dungeon Craft Revival Editor",MB_ICONERROR);
       self->EndDialog(IDCANCEL);return FALSE;
     }
     return self->OnInitDialog();
@@ -227,7 +228,7 @@ LRESULT CDialog::WindowProc(UINT msg,WPARAM wp,LPARAM lp){
 }
 
 void CDataExchange::Fail(){if(lastControl){::SetFocus(lastControl);::SendMessageA(lastControl,EM_SETSEL,0,-1);}throw ValidationFailed{};}
-void EditorValidationError(CDataExchange* d,const char* message){::MessageBoxA(d->window,message,"Dungeon Craft",MB_OK|MB_ICONEXCLAMATION);d->Fail();}
+void EditorValidationError(CDataExchange* d,const char* message){::MessageBoxA(d->window,message,"Dungeon Craft Revival Editor",MB_OK|MB_ICONEXCLAMATION);d->Fail();}
 void DDV_MaxChars(CDataExchange* d,const CString& s,int max){
   if(d->m_bSaveAndValidate && s.GetLength()>max)EditorValidationError(d,"The text is too long.");
   if(!d->m_bSaveAndValidate && d->lastControl)::SendMessageA(d->lastControl,EM_SETLIMITTEXT,max,0);

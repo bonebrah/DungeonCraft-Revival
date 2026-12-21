@@ -1,8 +1,22 @@
+# Dungeon Craft Revival release notes
+
+## Dungeon Craft Revival v1.0.1
+
+**Source only.** This update introduces the Dungeon Craft Revival (DCR) name for this independently maintained continuation of the original open-source Dungeon Craft project. It adds no new binary downloads. [Build the editor and player](BUILD.md) or use the existing [v1.0.0 Windows packages](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0).
+
+- The editor and player build as `DungeonCraftRevivalEditor.exe` and `DungeonCraftRevival.exe`. The editor, player properties, export reports and *Hollow Crypt* title and credits now identify DCR. Exported games keep their own titles in the gameplay window.
+- The release number is **1.0.1**. Windows file and product properties use **1.0.1.0**. The internal **5.29** compatibility values remain in place for existing designs and saves.
+- New exports use the Revival player. Existing games keep their original files. Use a separate folder for the new kit and update any shortcuts you want to point to the new programs.
+
+The [published v1.0.0 release](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0) predates the rebrand. Its release notes, filenames, checksums and test history follow.
+
+---
+
 # Dungeon Craft 1.0.0
 
 **Download `DungeonCraft-FOSS-RC3-Portable.zip` for the complete Windows editor and demonstration.** Extract it with File Explorer’s **Extract All…** and open one of the three root command files. The smaller `DungeonCraft-FOSS-RC3-Player.zip` includes the Classic and Expanded games.
 
-This 1.0.0 distribution is tagged `v1.0.0`. Its Expanded edition of *The Hollow Crypt* joins the viewport frame to the dialogue divider. The 264×316 dungeon view, classic layout, combat frame and artwork keep their original dimensions. The change is confined to the demo’s configuration. [Expanded layout profile](https://github.com/bonebrah/DungeonCraft/blob/v1.0.0/demos/HollowCrypt/expanded/config.txt)
+This 1.0.0 distribution is tagged `v1.0.0`. Its Expanded edition of *The Hollow Crypt* joins the viewport frame to the dialogue divider. The 264×316 dungeon view, classic layout, combat frame and artwork keep their original dimensions. The change is confined to the demo’s configuration. [Expanded layout profile](https://github.com/bonebrah/DungeonCraft-Revival/blob/v1.0.0/demos/HollowCrypt/expanded/config.txt)
 
 ## What’s included
 
@@ -36,4 +50,4 @@ Use PowerShell `Get-FileHash -Algorithm SHA256 .\DungeonCraft-FOSS-RC3-Portable.
 
 The player honors authored indexed TGA palettes. For a design that relied on the older decoder's palette behavior, convert the intended displayed colors to a truecolor PNG. Uncompressed pre-0.6991 characters with nonempty spell-effect lists could contain raw process pointers. The player rejects that specific import case. Windows fonts, imaging and audio services can affect presentation.
 
-Git commit and tag dates and normalized archive times identify publication or packaging. Dates in original source notices, licensed vendor files and upstream provenance retain their historical meaning. [Build instructions and binary hashes](https://github.com/bonebrah/DungeonCraft/blob/v1.0.0/docs/BUILD.md) · [Licensing audit and verification commands](https://github.com/bonebrah/DungeonCraft/blob/v1.0.0/docs/LICENSING-AUDIT.md)
+Git commit and tag dates and normalized archive times identify publication or packaging. Dates in original source notices, licensed vendor files and upstream provenance retain their historical meaning. [Build instructions and binary hashes](https://github.com/bonebrah/DungeonCraft-Revival/blob/v1.0.0/docs/BUILD.md) · [Licensing audit and verification commands](https://github.com/bonebrah/DungeonCraft-Revival/blob/v1.0.0/docs/LICENSING-AUDIT.md)
