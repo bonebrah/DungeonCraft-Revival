@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: class.cpp
@@ -3457,7 +3458,7 @@ RACE_ID RACE_DATA_TYPE::FindPreVersionSpellNamesRaceID(DWORD id) const
     RACE_ID raceID;
     MsgBoxInfo("Searching for a Race that was defined by its 'key'.  We lost that information "
                "at about version 0.998101 of the editor.  If this is a problem for you, please "
-               "contact the DC development team for help.");
+               "contact the Dungeon Craft Revival maintainers for help.");
     return raceID;
   };
 }
@@ -7210,7 +7211,7 @@ CLASS_ID CLASS_DATA_TYPE::FindPreVersionSpellNamesClassID(DWORD classType) const
   {
     MsgBoxInfo("Searching for a Class that was defined by its 'key'.  We lost that information "
                "at about version 0.998101 of the editor.  If this is a problem for you, please "
-               "contact the DC development team for help.");
+               "contact the Dungeon Craft Revival maintainers for help.");
   };
   classID=ClassText[0];
   return classID;

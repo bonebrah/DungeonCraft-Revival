@@ -1,12 +1,16 @@
-# Create an adventure
+# Create an adventure with Dungeon Craft Revival
 
-In File Explorer, right-click **DungeonCraft-FOSS-RC3-Portable.zip** and choose **Extract All…**. Open the new writable folder containing the three command files and `README.txt`. **Open Editor.cmd** opens `Designs/The Hollow Crypt.dsn`. Keep a separate copy of that folder if you want to experiment with its maps, resources or events.
+[Build the v1.0.1 editor kit](BUILD.md) to create **DungeonCraftRevival-Portable.zip**. To start without a build, download **DungeonCraft-FOSS-RC3-Portable.zip** from [v1.0.0](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0). The older kit uses the previous application names.
+
+In File Explorer, right-click the ZIP and choose **Extract All…**. Open the new writable folder containing the three command files and `README.txt`. **Open Editor.cmd** opens `Designs/The Hollow Crypt.dsn`. Keep a separate copy of that folder if you want to experiment with its maps, resources or events.
 
 1. In the editor, choose **File → New** and create a design in a new directory. The portable editor uses `Editor/TemplateDesign.dsn` as its starter. Leave the template intact so you can create more adventures.
 2. Open a level and select a wall slot. Use **Generate Wall from Texture…** in the wall selection dialog to turn a texture into the perspective wall sheet. Select the wall and paint edges on the map. Check the first-person preview as you edit.
 3. Place an event on a map cell. An introductory text event is a convenient first test. Edit its text, choose when it should trigger, and place the party start near it. The spell, item and monster databases control the records used by characters and encounters.
 4. Save, close and reopen the design. Check the party start, painted walls and event. Run **File → Validate Game…**, review reported problems and correct missing referenced records or resources.
 5. Choose **File → Export Game…** and select a separate writable destination. Launch the exported game from that directory. Walk to the event, verify its text, save, quit, then restart and reload.
+
+The DCR editor takes its verified companion from `Editor/TemplateDesign.dsn/DungeonCraftRevival.exe`. Your export can use a game-specific filename. Check the adventure title in the gameplay window. Windows file properties identify the underlying Dungeon Craft Revival Player.
 
 Keep each adventure's `Data`, `Resources` and `Saves` together. Use a copy when testing changes to an established game. The portable package's `Games/Classic` and `Games/Expanded` folders have separate playable editions of *The Hollow Crypt*. Use the player's **Display** menu to change scaling or switch between windowed and borderless fullscreen. Toggle fullscreen with **Alt+Enter**.
 

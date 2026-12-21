@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 /******************************************************************************
 * Filename: Monster.cpp
 * Copyright (c) 2000, UAF Development Team (email CocoaSpud@hotmail.com)
@@ -928,7 +929,7 @@ int MONSTER_DATA_TYPE::LocatePreSpellNamesKey(int key)
   {
     MsgBoxInfo("Searching for a Monster that was defined by its 'key'.  We lost that information "
                "at about version 0.998101 of the editor.  If this is a problem for you, please "
-               "contact the DC development team for help.");
+               "contact the Dungeon Craft Revival maintainers for help.");
   }
   else
   {

@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 /******************************************************************************
 * Filename: Level.cpp
 * Modified 2026-11-26: preserve empty walls when importing partially specified map faces.
@@ -3390,7 +3391,7 @@ BOOL loadDesign(LPCSTR name)
      // version in design file is greater than the
      // version of this build
      VersionError = TRUE;
-     WriteDebugString("Version Check: design name %s, curr ver %4.7f, design ver %4.7f\n",
+     WriteDebugString("Version Check: design name %s, supported format %4.7f, design format %4.7f\n",
                       fullPath, PRODUCT_VER, DesignVersion);
    }
    else if (DesignVersion < 0.5)
@@ -3457,9 +3458,9 @@ BOOL loadDesign(LPCSTR name)
 #ifdef UAFEDITOR
      EditorStatusMsg("Design version incompatible");
      CString errorMsg;
-     errorMsg.Format("You are trying to load a design saved with UAF version %4.7f,\n"
-                     "which is not compatible with your UAF version %4.7f.\n"
-                     "You must upgrade to version %4.7f or higher to load this design",
+     errorMsg.Format("This design uses format version %4.7f.\n"
+                     "Dungeon Craft Revival Editor supports design formats through %.7g.\n"
+                     "Use an editor that supports format version %4.7f or later.",
                      DesignVersion, PRODUCT_VER, DesignVersion);
      MsgBoxError(errorMsg, "Design Version Incompatible");
 #else

@@ -1,5 +1,6 @@
 /******************************************************************************
 * Filename: DesignList.cpp
+* Modified 2026-12-21 to label the design format separately from the DCR release.
 * Copyright (c) 2000, UAF Development Team (email CocoaSpud@hotmail.com)
 *
 * This program is free software; you can redistribute it and/or
@@ -89,7 +90,7 @@ BOOL CDesignList::OnInitDialog()
   m_List.InsertColumn(1, &lvc, CListSort::dtSTRING, true);
 
 	lvc.iSubItem = 2;
-	lvc.pszText = "Ver";
+	lvc.pszText = "Format";
 	lvc.cx = 50;
 	lvc.fmt = LVCFMT_LEFT;
   m_List.InsertColumn(2, &lvc, CListSort::dtDEC, true);

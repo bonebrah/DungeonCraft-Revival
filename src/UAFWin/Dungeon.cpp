@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: Dungeon.cpp
@@ -19,6 +20,7 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 ******************************************************************************/
+#include "../Shared/DcrVersion.h"
 #include "..\shared\stdafx.h"
 //#include "..\Shared\ProjectVersion.h"
 //#include "externs.h"
@@ -110,7 +112,7 @@ CDungeonApp theApp;
 // shutdown paths as the reference player. CRT startup initializes globals.
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
-  crash_diagnostics::Install(L"DungeonCraftPlayer");
+  crash_diagnostics::Install(L"DungeonCraftRevivalPlayer");
   if (FAILED(::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) return 1;
   CWinApp::Current() = &theApp;
   const bool started = theApp.InitInstance() != FALSE;
@@ -137,7 +139,7 @@ BOOL CDungeonApp::InitInstance()
   m_hAppEvent = CreatePlayerInstanceEvent();
   if (ERROR_ALREADY_EXISTS == GetLastError())
   {
-    MsgBoxError("An instance of the engine is running already");
+    MsgBoxError("Dungeon Craft Revival Player is already running.");
     CloseHandle(m_hAppEvent);
     m_hAppEvent=NULL;
     return FALSE;
@@ -192,7 +194,7 @@ BOOL CDungeonApp::InitInstance()
   if (!playerDesign.OpenOrReport(designDir)) return FALSE;
   rte.DefaultFoldersFromDesign(designDir);
 
-  WriteDebugString("Engine Version: %2.10f\n", ENGINE_VER);
+  WriteDebugString(DCR_IDENTIFICATION " - Engine\n");
   
   
   /*
@@ -224,7 +226,7 @@ BOOL CDungeonApp::InitInstance()
 
   // Don't create a doc template, just load the frame
   CMainFrame* pMainFrame = new CMainFrame;
-  if (!pMainFrame->CreateEx(0, NULL, "Dungeon Craft", WS_OVERLAPPEDWINDOW,
+  if (!pMainFrame->CreateEx(0, NULL, "Dungeon Craft Revival Player", WS_OVERLAPPEDWINDOW,
                             CW_USEDEFAULT, CW_USEDEFAULT, SCREEN_WIDTH, SCREEN_HEIGHT,
                             NULL, NULL))
   {
@@ -260,9 +262,9 @@ BOOL CDungeonApp::InitInstance()
        // version in design file is greater than the
        // version of this build, and it was rejected.
        CString errorMsg;
-       errorMsg.Format("You are trying to load a design saved with newer version of UAF\n"
-                       "which is not compatible with your current UAF version %4.7f.\n"
-                       "You must upgrade UAF to load this design",
+       errorMsg.Format("This design requires a newer engine.\n"
+                       DCR_IDENTIFICATION " supports design formats through %.7g.\n"
+                       "Update Dungeon Craft Revival Player to load this design.",
                        ENGINE_VER);
        MsgBoxError(errorMsg, "Design Version Incompatible");     
     }

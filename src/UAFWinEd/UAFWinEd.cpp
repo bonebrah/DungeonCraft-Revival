@@ -1,5 +1,6 @@
 /******************************************************************************
 * Filename: UAFWinEd.cpp
+* Modified 2026-12-21: identify the Revival editor in its window, startup diagnostics and error caption.
 * Modified 2026-11-26: include rejected ability names in the bulk database import report.
 * Modified 2026-11-25: select a design with the Windows common item dialog.
 * Modified 2026-11-25: initialize themed controls and keep oversized modal forms navigable.
@@ -21,6 +22,7 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 ******************************************************************************/
 
+#include "../Shared/DcrVersion.h"
 #include "..\Shared\stdafx.h"
 //#include "..\Shared\ProjectVersion.h"
 #include "resource.h"
@@ -910,7 +912,7 @@ bool CUAFWinEdApp::OpenDesign(CString filename)
     // Parse command line for standard shell commands, DDE, file open
     //CUAFCommandLineInfo cmdLine;
 
-    WriteDebugString("Editor Version: %4.7f\n", PRODUCT_VER);
+    WriteDebugString(DCR_IDENTIFICATION " - Editor\n");
 
     for (int i=0;i<MAX_COLOR_SLOTS;i++)
       m_ColorBrushes[i] = ::CreateSolidBrush(m_Colors[i]);
@@ -1072,7 +1074,7 @@ bool CUAFWinEdApp::OpenDesign(CString filename)
   };
   if (cmdLine.m_fruaConvert)
   {
-    ::MessageBox(AfxGetMainWnd()->GetSafeHwnd(), "Unable to initialize the design workspace.", "Dungeon Craft", MB_OK | MB_ICONERROR);
+    ::MessageBox(AfxGetMainWnd()->GetSafeHwnd(), "Unable to initialize the design workspace.", "Dungeon Craft Revival Editor", MB_OK | MB_ICONERROR);
   };
   return true;
 }
@@ -1106,7 +1108,7 @@ BOOL CUAFWinEdApp::InitInstance()
   INITCOMMONCONTROLSEX controls = { sizeof(controls), ICC_WIN95_CLASSES };
   if (!InitCommonControlsEx(&controls)) return FALSE;
   ActivateEditorDialogViewport();
-  WriteDebugString("DungeonCraft Editor version %g\n", PRODUCT_VER);
+  WriteDebugString(DCR_IDENTIFICATION " - Editor\n");
   HRESULT hRes = ::CoInitialize(NULL);
   if (!SUCCEEDED(hRes))
   {
@@ -1491,7 +1493,7 @@ END_MESSAGE_MAP()
 void CUAFWinEdApp::OnAppAbout()
 {
 	CAboutDlg aboutDlg;
-  aboutDlg.m_Version.Format("Version %7.7f",PRODUCT_VER);
+  aboutDlg.m_Version = DCR_IDENTIFICATION;
 	aboutDlg.DoModal();
 }
 
@@ -1844,7 +1846,7 @@ void CUAFWinEdApp::SetTitle()
       document += " [" + folder + "]";
   }
   CString title;
-  title.Format("Dungeon Craft Design Editor %.7g", PRODUCT_VER);
+  title = "Dungeon Craft Revival Editor v" DCR_VERSION;
   if (!document.IsEmpty()) title = document + " - " + title;
   if (IS_MODIFIED) title += '*';
   m_pMainWnd->SetWindowText(title);

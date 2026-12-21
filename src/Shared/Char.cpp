@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: Char.cpp
@@ -6962,7 +6963,7 @@ BOOL CHARACTER::serializeCharacter(BOOL save, LPCSTR fname)
         if ((ver > ENGINE_VER) || (ver < _SPECIAL_ABILITIES_VERSION_))
         {
           VersionError = TRUE;
-          WriteDebugString("Possible saved character version error: file %s, file ver %4.7f, game ver %4.7f",
+          WriteDebugString("Possible saved character version error: file %s, file format %4.7f, supported format %4.7f",
                            fullPath, ver, ENGINE_VER);
           throw 0;
         }
@@ -9351,7 +9352,7 @@ int CHAR_LIST::LocatePreSpellNamesKey(int key)
   };
   MsgBoxInfo("Searching for a Character that was defined by its 'key'.  We lost that information "
              "at about version 0.998101 of the editor.  If this is a problem for you, please "
-             "contact the DC development team for help.");
+             "contact the Dungeon Craft Revival maintainers for help.");
   return -1;
 }
 #ifdef UAFEDITOR

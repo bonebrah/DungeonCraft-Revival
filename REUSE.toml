@@ -609,3 +609,9 @@ path = "demos/HollowCrypt/expanded/config.txt"
 precedence = "aggregate"
 SPDX-License-Identifier = "CC0-1.0"
 SPDX-FileCopyrightText = "2026 Dungeon Craft continuation contributors"
+
+[[annotations]]
+path = "demos/HollowCrypt/branding/*.png"
+precedence = "override"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+SPDX-FileCopyrightText = ["DENZI", "2026 Dungeon Craft continuation contributors", "2026 Dungeon Craft Revival contributors"]

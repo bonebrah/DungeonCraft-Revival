@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 /******************************************************************************
 * Filename: Items.cpp
 * Modified 2026-11-26: preserve remaining charges when restoring saved item instances.
@@ -6487,7 +6488,7 @@ ITEM_ID ITEM_DATA_TYPE::FindPreVersionSpellNamesItemID(int preSpellNameKey) cons
   if (!debugStrings.AlreadyNoted("IIBY"))
     MsgBoxInfo("Searching for an Item that was defined by its 'key'.  We lost that information "
                "at about version 0.998101 of the editor.  If this is a problem for you, please "
-               "contact the DC development team for help.");
+               "contact the Dungeon Craft Revival maintainers for help.");
   return ITEM_ID();
 }
 #endif

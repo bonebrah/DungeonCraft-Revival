@@ -1,3 +1,4 @@
+// Modified 2026-12-21 for Dungeon Craft Revival branding.
 // Modified 2026-12-09 for the independent LLVM-MinGW player migration.
 /******************************************************************************
 * Filename: Globals.cpp
@@ -23,6 +24,7 @@
 * along with this program; if not, write to the Free Software
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 ******************************************************************************/
+#include "../Shared/DcrVersion.h"
 #include "..\shared\stdafx.h"
 //#include "externs.h"
 
@@ -138,6 +140,7 @@ extern const double VersionSpellIDs =  0.998100;
  */
 extern const double VersionSaveIDs = 0.998914;
 
+// Legacy design and save format numbers. The product version is in DcrVersion.h.
 extern const double PRODUCT_VER = 5.29; //09OCt2020//2OCt2015//22July2015
 //extern const double ENGINE_VER = 1.0304;  //13October2014
 extern const double ENGINE_VER = 5.29;  //27Jan2016
@@ -2200,7 +2203,7 @@ void WriteDebugString(const char *ptext, ... )
           };
           logQueue.RemoveAll();
         };
-        fprintf(pErrorLogFile, "Opened Error Log on %s", ctime(&timeBuf.time) /*ctime(&ltime)*/);
+        fprintf(pErrorLogFile, DCR_IDENTIFICATION " - Opened Error Log on %s", ctime(&timeBuf.time) /*ctime(&ltime)*/);
         WriteCount=0;
         ErrorLogName = path;
   //      time(&ltime);
@@ -2429,7 +2432,7 @@ BOOL LoadConfigFile(const char *path)
   if (!FindImageWithValidExtInFolder(tmp, art, FALSE))
   {
     CString error;
-    error.Format("Failed to find required art file %s\nPlease re-install Dungeon Craft", tmp);
+    error.Format("Failed to find required art file %s\nPlease reinstall Dungeon Craft Revival Editor.", tmp);
     WriteDebugString("%s\n", error);
     MsgBoxError(error, "Installation Error");
     return FALSE;
@@ -2445,7 +2448,7 @@ BOOL LoadConfigFile(const char *path)
       if (!FindImageWithValidExtInFolder(tmp, artDir, FALSE))
       {
         CString error;
-        error.Format("Failed to find required art file %s\nPlease re-install Dungeon Craft", tempPath);
+        error.Format("Failed to find required art file %s\nPlease reinstall Dungeon Craft Revival Editor.", tempPath);
         WriteDebugString("%s\n", error);
         MsgBoxError(error, "Installation Error");
         return FALSE;
@@ -5151,6 +5154,7 @@ static BOOL StageCopyDirectory(const CString& source, const CString& destination
       return FALSE;
     }
     const bool managed = (root && (leaf.CompareNoCase("ReadMe.txt") == 0 ||
+                                   leaf.CompareNoCase("DungeonCraftRevival.exe") == 0 ||
                                    leaf.CompareNoCase("DungeonCraft.exe") == 0)) ||
                          (relative == "Data" && EditorWritesDataFile(leaf)) ||
                          (relative == "Resources" && IsReferencedDesignResource(leaf));

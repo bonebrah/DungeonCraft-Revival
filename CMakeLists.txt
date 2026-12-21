@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 cmake_minimum_required(VERSION 3.21)
-project(DungeonCraftFOSS LANGUAGES CXX)
+project(DungeonCraftRevival VERSION 1.0.1 LANGUAGES CXX)
 set(BUILD_TESTING OFF)
 
 set(CMAKE_CXX_STANDARD 17)
