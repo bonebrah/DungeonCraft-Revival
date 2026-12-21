@@ -1,8 +1,16 @@
 # Dungeon Craft Revival · Release licensing and verification
 
-This record covers the [original v1.0.0 distribution](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0) of this fork. Its inventories and package checks use the original filenames and hashes. DCR v1.0.1 is a source-only update. If you distribute a build, provide the matching corresponding source and verify the files you ship. [Distribution guidance](DISTRIBUTION.md)
+## Dungeon Craft Revival v1.0.1
 
-## Original audit
+[License records](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Licensing-Evidence.zip) include the release-specific review and grant records. The [CycloneDX inventories](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-SBOMs.zip) describe the runnable kits and reviewed dependency graph. [Corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Corresponding-Source.zip) includes the linked runtime source selection, dependency notices, editable game materials and packaging scripts. Keep the grants for the engine, libraries, template and demonstration distinct. [Distribution guidance](DISTRIBUTION.md)
+
+Follow the [maintainer commands](BUILD.md#maintainer-assembly-from-git) to compare both source archives with Git, verify binary and media digests, inspect nested inputs, check the linker records against the target-runtime selection and validate the inventories with CycloneDX CLI 0.33.1. Run `reuse lint` in the checkout for metadata coverage. These checks document distribution inputs and have limited scope. The independent scanner results below belong to the earlier release.
+
+## Historical v1.0.0 verification
+
+The [original distribution](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0) retains its filenames, recipes and verification inputs. Use the v1.0.0 checkout for all commands below.
+
+### Original audit
 
 The completed RC3 audit reviewed the source tree, corresponding source (including nested archives), portable editor kit, standalone games and the linked inputs for the distributed editor, player and SDL runtime. Its final review found no outstanding material distribution blocker within this scope. Licensing conclusions depend on the retained upstream terms and attribution. Automated detections alone do not establish permission to use an asset.
 
@@ -46,4 +54,4 @@ After an offline build from the selected corresponding-source inputs, inspect th
 python -B scripts/license-audit/verify_sdl_build.py C:\DC\Build\sdl-runtime C:\DC\Tools C:\DC\SourcePackage\Dependency-Source\SDL3-3.4.22-Windows-source.tar.gz C:\DC\Results\sdl.json C:\DC\Results\sdl-traces.zip
 ```
 
-The automated host tests and the maintainer's separately reported manual Sandbox acceptance are documented in the release notes. [Release notes](RELEASE-NOTES.md#dungeon-craft-100)
+The automated host tests and the maintainer's separately reported manual Sandbox acceptance are documented in the release notes. [Release notes](RELEASE-NOTES-v1.0.0.md)

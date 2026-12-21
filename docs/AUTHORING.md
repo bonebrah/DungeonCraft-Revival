@@ -1,6 +1,6 @@
 # Create an adventure with Dungeon Craft Revival
 
-[Build the v1.0.1 editor kit](BUILD.md) to create **DungeonCraftRevival-Portable.zip**. To start without a build, download **DungeonCraft-FOSS-RC3-Portable.zip** from [v1.0.0](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0). The older kit uses the previous application names.
+[Download the Dungeon Craft Revival v1.0.1 portable editor kit](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Portable.zip) or [build it from source](BUILD.md).
 
 In File Explorer, right-click the ZIP and choose **Extract All…**. Open the new writable folder containing the three command files and `README.txt`. **Open Editor.cmd** opens `Designs/The Hollow Crypt.dsn`. Keep a separate copy of that folder if you want to experiment with its maps, resources or events.
 

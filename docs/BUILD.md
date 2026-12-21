@@ -4,7 +4,7 @@ The supported target is x86 Windows. Use a 64-bit Windows build host with PowerS
 
 ## Build Dungeon Craft Revival v1.0.1
 
-This is a source-only update. Use the v1.0.1 source tree for the Revival editor and player. To reproduce the published v1.0.0 binaries, use the [original build instructions](#reproduce-the-original-v100-release) below.
+Use the [v1.0.1 corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Corresponding-Source.zip) to reproduce the complete release. To reproduce the published v1.0.0 binaries, use the [original build instructions](#reproduce-the-original-v100-release) below.
 
 In PowerShell, run the following from the root of this checkout.
 
@@ -15,25 +15,32 @@ Get-FileHash .\bld\foss\bin\DungeonCraftRevivalEditor.exe, .\bld\foss\bin\Dungeo
 
 The default output folder is `bld/foss/bin`. The Dungeon Craft Revival Editor and Dungeon Craft Revival Player need configuration, artwork and game data. Assemble the portable kit to run them. The editor verifies the companion player and SDL runtime before export. If you deliberately change a companion binary, review the pins in `src/UAFWinEd/GameExport.cpp` and rebuild the editor with the intended hashes.
 
-## Assemble the DCR packages
+## Reproduce the v1.0.1 packages offline
 
-Use Python 3.11 or newer. Download the two original runtime archives from [v1.0.0](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0). Place `DungeonCraft-FOSS-RC3-Portable.zip` and `DungeonCraft-FOSS-RC3-Player.zip` together in a folder such as `C:\DCR\Inputs`. Keep them zipped. From the DCR repository root, use the path to that folder.
+Extract the entire corresponding-source ZIP to a short path. Use PowerShell 7 from its root. Prepare the SDK and tools once on a connected PC, then transfer the Tools folder and the extracted source to the build PC. The compiler and build tools are external prerequisites. Use Python 3.11 or newer for assembly.
 
 ```powershell
-python -B scripts/release/assemble_dcr.py --inputs C:\DCR\Inputs
+.\Source\scripts\build-foss.ps1 -PrepareOnly -ToolsRoot "$PWD\Tools"
+.\Source\scripts\build-foss.ps1 -Offline -LinkTrace -ToolsRoot "$PWD\Tools" -DependencyCache "$PWD\Dependency-Source" -BuildRoot "$PWD\Build" *> Build.log
+if ($LASTEXITCODE) { throw 'Build failed. See Build.log' }
+Get-FileHash .\Build\bin\*.exe, .\Build\bin\SDL3.dll
+python -B Source/scripts/release/reassemble.py Build/bin Packages
 ```
 
-The original archives supply supporting files for the new builds. The assembler uses the newly built editor, player and SDL3 runtime for the programs in the kits. Use a fresh extraction for testing so an earlier installation or personal saves stay intact.
+The recipe checks the compiled files and every supporting input against the released hashes. It writes `DungeonCraftRevival-1.0.1-Portable.zip` and `DungeonCraftRevival-1.0.1-Player.zip`. Use File Explorer to extract a complete package and run its root command files. See `Documentation/SHA256SUMS.txt` inside either package.
 
-| Output | Use |
-| --- | --- |
-| `bld/DungeonCraftRevival-Portable` | Open `Open Editor.cmd` to edit *The Hollow Crypt*. |
-| `bld/DungeonCraftRevival-Portable.zip` | Portable editor, starter template, editable demonstration and two playable editions. |
-| `bld/DungeonCraftRevival-Player.zip` | Standalone Classic and Expanded editions. |
+## Maintainer assembly from Git
 
-Inside the kit, the editor is `Editor/DungeonCraftRevivalEditor.exe`. Both `Editor/TemplateDesign.dsn` and `Designs/The Hollow Crypt.dsn` use `DungeonCraftRevival.exe`. The two standalone editions use the game-specific name `HollowCrypt.exe`. Keep each program with its own `SDL3.dll` and supporting files.
+Use a clean tagged checkout. Build as above with the checkout serving as Source. In the checkout, run these commands with absolute paths to your build, its combined PowerShell log and a new staging folder. Place the original [v1.0.0](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0) Portable, Player and Corresponding-Source ZIPs in Inputs. These digest-pinned archives supply editable inputs, notices and adventure resources. Every application and SDL DLL comes from the new build.
 
-The assembler checks the two published input digests and the editor's embedded player and runtime pins. It refuses to replace an existing kit. For another assembly choose a fresh directory with `--output`. Verify both ZIPs against `bld/DungeonCraftRevival-SHA256SUMS.txt`. Each ZIP also carries file checksums in `Documentation/SHA256SUMS.txt`.
+```powershell
+python -B scripts/release/assemble_dcr.py --inputs C:\DCR\Inputs --build C:\DCR\Build --output C:\DCR\Stage --no-extract
+python -B scripts/release/package_sources.py --original C:\DCR\Inputs\DungeonCraft-FOSS-RC3-Corresponding-Source.zip --packages C:\DCR\Stage
+python -B scripts/release/release_evidence.py --packages C:\DCR\Stage --commit (git rev-parse HEAD) --build C:\DCR\Build --link-log C:\DCR\Build.log --validator C:\DCR\cyclonedx.exe
+python -B scripts/release/release_manifest.py C:\DCR\Stage
+```
+
+The last command replaces the preliminary two-kit checksum list with one covering all eight companion files. ZIP timestamps are fixed packaging metadata. Compression may vary with zlib. The file manifests identify the uncompressed bytes.
 
 ### Identifying a v1.0.1 build
 
@@ -51,7 +58,7 @@ Sort the repository-relative paths case-sensitively, using forward slashes. For 
 | v1.0.1 reference build | SHA-256 |
 | --- | --- |
 | `DungeonCraftRevival.exe` | `2e5d257e4eab5c692f760801ba3a8d6f8b3013576298d4fc04001985945cf3af` |
-| `DungeonCraftRevivalEditor.exe` | `79a428270aa730b4ebce30b2b1b1c8069cee7ef9809b5803ede996c4d08e3368` |
+| `DungeonCraftRevivalEditor.exe` | `30eb891ddee4817d630f64941c2901517bd6a718bce32526aa433a2d176d3271` |
 | `SDL3.dll` | `60ca56ab31709c5f764ca5fe722be09300f1c3f592679826566144b479e581de` |
 
 ### Compatibility names

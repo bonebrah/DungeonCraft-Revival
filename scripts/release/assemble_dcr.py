@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Dungeon Craft Revival contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Assemble local DCR kits from trusted v1.0.0 resources and current builds."""
+"""Assemble Dungeon Craft Revival kits from trusted v1.0.0 resources and current builds."""
 import argparse
 import hashlib
 import json
 import re
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "bld/foss"
@@ -20,16 +20,16 @@ INPUTS = {
     "Player": "e071056ecc2590cf2a866a52c7fe3f5628142bda5c7e60e989419bfd8255cf46",
 }
 CHECKS = "Documentation/SHA256SUMS.txt"
-BUILD_INFO = b"""Building Dungeon Craft Revival (DCR)
+PREFIX = f"DungeonCraftRevival-{VERSION}-"
+BUILD_INFO = f"""Building Dungeon Craft Revival v{VERSION}
 
-This is a local build using the Dungeon Craft Revival Engine. See docs/BUILD.md
-in the matching DCR checkout for the LLVM-MinGW build and packaging commands.
-The original v1.0.0 archives supply runtime resources, not the changed code.
-Before distribution, supply full matching source including all DCR changes,
-dependency sources, build scripts and notices. A checksum is not source.
+Get {PREFIX}Corresponding-Source.zip from
+https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v{VERSION}
+Extract it in full. See Source/docs/BUILD.md and Packaging/README.md for
+the offline build, exact runtime inputs, notices and packaging procedure.
 Each game's ExportManifest.json records its player and files. The SHA-256
 list covers all package files except the list itself.
-"""
+""".encode()
 
 
 def sha(data):
@@ -53,6 +53,8 @@ def update_demo(files, prefix):
             raise ValueError("Missing original artwork credit for " + path)
         files[path] = (ROOT / "demos/HollowCrypt/branding" / name).read_bytes()
         files[ledger] = files[ledger].replace(old, sha(files[path]).encode())
+    files[ledger] = files[ledger].replace(b"The launch kit also includes",
+                                          b"The corresponding source includes")
     files[ledger] += (b"\r\nDungeon Craft Revival contributors changed only the project lettering on\r\n"
                       b"Title.png and Credits.png in 2026. Both remain CC BY-SA 3.0.\r\n")
     guide = prefix + "ReadMe.txt"
@@ -96,13 +98,14 @@ def assemble(kit, archive):
         elif n.endswith("/DungeonCraft.exe"):
             del files[n]
             files[n.removesuffix("DungeonCraft.exe") + PLAYER] = player
+        elif n.endswith("/WINDOWS-RUNTIME-SUPPLEMENT.txt"):
+            files[n] = (ROOT / "docs/foss/upstream-notices/LICENSE.windows-runtime-supplement.txt").read_bytes()
         elif n.endswith("/THIRD_PARTY_NOTICES.md"):
             files[n] = (ROOT / "docs/foss/OPEN_PLAYER_NOTICES.md").read_bytes()
         elif n.endswith(".cmd") or n == "README.txt":
             files[n] = (files[n].replace(b"DungeonCraftEditor.exe", EDITOR.encode())
-                        .replace(b"Dungeon Craft FOSS RC3", IDENTIFICATION)
-                        .replace(b"identifies the matching source archive", b"explains source requirements"))
-    files["Documentation/BUILD.txt"] = BUILD_INFO.replace(b"Dungeon Craft Revival (DCR)", IDENTIFICATION)
+                        .replace(b"Dungeon Craft FOSS RC3", IDENTIFICATION))
+    files["Documentation/BUILD.txt"] = BUILD_INFO
     if portable:
         del files["Editor/DungeonCraftEditor.exe"]
         editor = (BUILD / "bin" / EDITOR).read_bytes()
@@ -121,6 +124,10 @@ def assemble(kit, archive):
             "artifacts": [{"file": n, "sha256": sha(data)} for n, data in
                           [(EDITOR, editor), (PLAYER, player), ("SDL3.dll", runtime)]],
         })
+        receipt = "Editor/TemplateDesign.dsn/NOTICE-Assets.txt"
+        config = files["Editor/TemplateDesign.dsn/Data/config.txt"]
+        files[receipt] = re.sub(rb"(?m)^[0-9a-f]{64}(?= [|] Data/config[.]txt [|])",
+                                sha(config).encode(), files[receipt])
         starter = "Editor/TemplateDesign.dsn/ReadMe.txt"
         files[starter] = files[starter].replace(b"Dungeon Craft starter", b"Dungeon Craft Revival starter")
         update_demo(files, "Designs/The Hollow Crypt.dsn/")
@@ -131,31 +138,48 @@ def assemble(kit, archive):
     return files
 
 
+def write_archive(archive, files, starter=False):
+    """Keep ZIP headers independent of local filesystem dates and attributes."""
+    with ZipFile(archive, "x", ZIP_DEFLATED) as z:
+        def entry(name):
+            header = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            header.create_system = 0
+            return header
+
+        if starter:
+            folder = entry("Editor/TemplateDesign.dsn/Saves/")
+            folder.external_attr = 0x10
+            z.writestr(folder, b"")
+        for name in sorted(files):
+            z.writestr(entry(name), files[name], compress_type=ZIP_DEFLATED)
+    with ZipFile(archive) as z:
+        if any(z.read(n) != data for n, data in files.items()):
+            raise ValueError(f"ZIP verification failed for {archive}")
+
+
 def main():
+    global BUILD
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--inputs", required=True, type=Path)
     p.add_argument("--output", type=Path, default=ROOT / "bld")
+    p.add_argument("--build", type=Path, default=BUILD)
+    p.add_argument("--no-extract", action="store_true")
     args = p.parse_args()
+    BUILD = args.build
     dest = args.output
-    folder = dest / "DungeonCraftRevival-Portable"
-    zips = {kit: dest / f"DungeonCraftRevival-{kit}.zip" for kit in INPUTS}
-    receipt = dest / "DungeonCraftRevival-SHA256SUMS.txt"
+    folder = dest / (PREFIX + "Portable")
+    zips = {kit: dest / f"{PREFIX}{kit}.zip" for kit in INPUTS}
+    receipt = dest / (PREFIX + "SHA256SUMS.txt")
     if any(f.exists() or f.is_symlink() for f in (folder, receipt, *zips.values())):
         p.error("Choose a fresh --output folder to protect existing installations and saves.")
     dest.mkdir(exist_ok=True, parents=True)
     sums = {}
     for kit, archive in zips.items():
         files = assemble(kit, args.inputs / f"DungeonCraft-FOSS-RC3-{kit}.zip")
-        with ZipFile(archive, "x", ZIP_DEFLATED) as z:
-            if kit == "Portable":
-                z.mkdir("Editor/TemplateDesign.dsn/Saves/")
-            for name in sorted(files):
-                z.writestr(name, files[name])
-        with ZipFile(archive) as z:
-            if any(z.read(n) != data for n, data in files.items()):
-                raise ValueError(f"ZIP verification failed for {archive}")
-            if kit == "Portable":
-                folder.mkdir()
+        write_archive(archive, files, starter=kit == "Portable")
+        if kit == "Portable" and not args.no_extract:
+            folder.mkdir()
+            with ZipFile(archive) as z:
                 z.extractall(folder)
         sums[archive.name] = sha(archive.read_bytes())
         print(archive, len(files), "verified files")

@@ -2,7 +2,7 @@
 
 Dungeon Craft Revival (DCR) is an independently maintained continuation of the original open-source Dungeon Craft project. This player uses the Dungeon Craft Revival Engine. Exported games retain their authors' titles.
 
-This Windows x86 player is part of Dungeon Craft, copyright the UAF Development Team and contributors. Source files retain their individual notices. Dungeon Craft is licensed under GPL version 2 or later. The package includes the GPL text in LICENSE.txt. The engine includes the historical GNU regex implementation and the GNU Library General Public License in COPYING.LIB.txt.
+This Windows x86 player derives from the original Dungeon Craft, copyright the UAF Development Team and contributors. Source files retain their individual notices. Dungeon Craft is licensed under GPL version 2 or later. The package includes the GPL text in LICENSE.txt. The engine includes the historical GNU regex implementation and the GNU Library General Public License in COPYING.LIB.txt.
 
 The player uses SDL 3.4.22 under the zlib license, including the bundled image decoder described in the SDL notices. The executable links portions of LLVM libc++, libc++abi, libunwind and compiler-rt, distributed under Apache-2.0 with LLVM exceptions and component-specific notices. The MinGW-w64 startup code and import libraries have the terms listed in the enclosed target and runtime notices. Windows supplies the system libraries, audio filters, fonts and imaging services.
 

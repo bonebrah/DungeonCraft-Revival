@@ -1,6 +1,6 @@
-Dungeon Craft RC3. SDL 3.4.22 for this kit is built with LLVM-MinGW. The following compilation preserves vendor and historical release notices; the source inventory identifies components and actual linkage.
+Dungeon Craft Revival v1.0.1. SDL 3.4.22 for this kit is built with LLVM-MinGW. The following compilation preserves vendor and historical release notices; the source inventory identifies components and actual linkage.
 
-Dungeon Craft x86 player | Supplementary target runtime notices
+Dungeon Craft Revival x86 player | Supplementary target runtime notices
 
 These notices cover additional components of the bundled SDL 3.4.22 DLL and the LLVM-MinGW 20261202 Windows target runtime. Preserve the original files and grants below together with the separately supplied main SDL and LLVM notices.
 
