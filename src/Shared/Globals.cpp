@@ -4493,7 +4493,7 @@ int ActorType::DetermineLevel(const SCHOOL_ID& schoolID, int spellLevel)
   pChar = GetCurrentlyActiveContext(this, "ActorType::DetermineLevel");
   pSchoolAbility = pChar->spellAbility.PeekSchoolAbility(schoolID);
   Level = 0;
-  if (pSchoolAbility != NULL) 
+  if (pSchoolAbility != NULL && spellLevel >= 1 && spellLevel <= MAX_SPELL_LEVEL) 
   {
     Level = pSchoolAbility->baseclassLevel[spellLevel-1];
   }

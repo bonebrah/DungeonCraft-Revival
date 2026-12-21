@@ -427,7 +427,7 @@ PlayerBuild InspectPlayer(const CString& path)
       (size != 40 && (build.revision.Mid(40,7) != "+local." || build.revision.Mid(47).SpanIncluding(hex).GetLength() != 64)))
     Fail("Install the companion DungeonCraftRevival.exe from a current DCR build in the editor's TemplateDesign.dsn folder. This player has no recognized source revision and audio contract.");
 
-  if (build.revision != "f6c0583d185c89af2af0b209f1a42cc057859372+local.c41da138f7eae4661e5087ab9d5182141f8e7bc79d891883279ca5d18f59e7ce" ||
+  if (build.revision != "edb79bf1420a66c3ff94444f0ba0bc170bf4bfdb+local.00c786661171961b074dd8e5212145f5d518641f85401f784754cc316f0a14e9" ||
       !build.profileRecorded || build.moviePlayback || build.dynamicRuntime)
     Fail("Install the verified Dungeon Craft Revival Player and its SDL3.dll in TemplateDesign.dsn.");
 
@@ -561,7 +561,7 @@ bool Publish(const Options& o, CString& packageDir, CString& error)
     stage.Notice("DC_EXPORT_MINGW", "LLVM-MinGW-target-COPYING.txt");
     stage.Notice("DC_EXPORT_MINGWCRT", "LLVM-MinGW-target-COPYING.MinGW-w64-runtime.txt");
     stage.Copy(player, o.executableName, "player", "Dungeon Craft Revival Editor companion");
-    if (stage.records.back().hash.CompareNoCase("2e5d257e4eab5c692f760801ba3a8d6f8b3013576298d4fc04001985945cf3af"))
+    if (stage.records.back().hash.CompareNoCase("efc598d248dba175897e17ac4479c2fb64fe13a4374845e1ecd2d84249e09912"))
       Fail("The companion player does not match the verified Dungeon Craft Revival build. Re-extract the editor kit.");
     CString runtime = Join(player.Left(player.ReverseFind('\\')), "SDL3.dll");
     stage.Copy(runtime, "SDL3.dll", "runtime", "SDL 3.4.22 x86");

@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 from zipfile import ZipFile
 
-from assemble_dcr import EDITOR, PLAYER, PREFIX, ROOT, VERSION, write_archive
+from assemble_dcr import EDITOR, PLAYER, PREFIX, ROOT, VERSION, write_archive, DESIGN, GAME
 from verify_exclusions import walk
 from verify_header_grants import inspect
 from verify_public_packages import digest, parse_manifest, require
@@ -61,36 +61,44 @@ def check_media(archive, inventory, portable):
     fonts = [k for k in inventory if k.lower().endswith(FONTS)]
     require(not fonts, f"Unreviewed fonts: {fonts}")
     result = {"bundledFontFiles": fonts, "artwork": {}}
-    locations = ["Games/Classic/", "Games/Expanded/"]
+    base = DESIGN if portable else GAME
+    require(all(n not in inventory for n in ("Play Hollow Crypt Classic.cmd", "Play Hollow Crypt Expanded.cmd")),
+            "Unexpected extra demo")
+    require(not any(n.lower().endswith((".chr", ".pty", ".log", ".replay", ".bak"))
+                    or "jam-palette" in n.lower() or "hollowcrypt" in n.lower() for n in inventory),
+            "Private files or superseded media")
     if portable:
-        locations.append("Designs/The Hollow Crypt.dsn/")
-        base = "Editor/TemplateDesign.dsn/"
-        text = archive.read(base + "NOTICE-Assets.txt").decode("utf-8-sig")
+        starter = "Editor/TemplateDesign.dsn/"
+        text = archive.read(starter + "NOTICE-Assets.txt").decode("utf-8-sig")
         rows = re.findall(r"^([a-f0-9]{64})\s*\|\s*([^|]+?)\s*\|", text, re.M)
-        actual = {n[len(base):]: h for n, h in inventory.items()
-                  if n.startswith((base + "Data/", base + "Resources/"))}
+        actual = {n[len(starter):]: h for n, h in inventory.items()
+                  if n.startswith((starter + "Data/", starter + "Resources/"))}
         require(len(rows) == len(actual) == 51 and actual == {n: h for h, n in rows}, "Tideglass receipt")
         result["starterDataAndResources"] = len(rows)
-    for base in locations:
-        text = archive.read(base + "NOTICE-Art-Manifest.txt").decode("utf-8-sig")
-        rows = re.findall(r"^([^|\r\n]+\.png)\s*\|[^\r\n|]+\|\s*([^\r\n]+)\r?\n\s*SHA-256\s+([a-f0-9]{64})",
-                          text, re.I | re.M)
-        grants = Counter(g.strip() for _, g, _ in rows)
-        art = base + "Resources/"
-        actual = {n[len(art):].casefold(): h for n, h in inventory.items()
-                  if n.startswith(art) and n.lower().endswith(".png")}
-        require(set(grants) == {"BY-SA", "CC0"} and len(rows) == len(actual)
-                and actual == {n.casefold(): h for n, _, h in rows}, f"Art receipt: {base}")
-        require("Dungeon Craft Revival" in text and "creativecommons.org/licenses/by-sa/3.0/" in text
-                and all(inventory[base + n] for n in ("NOTICE-DENZI-original.txt", "NOTICE-DENZI.txt",
-                                                      "LICENSE-DENZI-GUI.txt", "LICENSE-HollowCrypt.txt")),
-                f"Attribution: {base}")
-        result["artwork"][base] = grants
+    actual = {n[len(base):]: h for n, h in inventory.items() if n.startswith(base + "Resources/")}
+    ledger = json.loads(archive.read(base + "NOTICE-Assets.txt"))
+    sources = ledger["sources"]
+    require(len(ledger["files"]) == len(actual) > 0 and
+            {row["path"]: row["sha256"] for row in ledger["files"]} == actual, "Adventure asset inventory")
+    for row in ledger["files"]:
+        require(row["status"] == "documented" and row["license"] not in ("", "NOASSERTION", "NONE")
+                and row["sources"] and all(s in sources and sources[s]["license"] not in
+                ("", "NOASSERTION", "NONE") for s in row["sources"]), "Unresolved media: " + row["path"])
+    require(inventory[base + "Attribution.md"], "Missing credits")
+    result["artwork"][base] = Counter(row["license"] for row in ledger["files"])
+    if not portable:
+        manifest = json.loads(archive.read(base + "ExportManifest.json"))
+        actual = {n[len(base):]: h for n, h in inventory.items()
+                  if n.startswith(base) and n != base + "ExportManifest.json"}
+        require(manifest["productVersion"] == VERSION and manifest["game"] == "Galactic Expedition"
+                and not manifest["characterRosterSelected"] and
+                {row["path"]: row["sha256"].lower() for row in manifest["files"]} == actual, "Export identity")
     return result
 
 
 def check_notices(inventory, public, portable):
     shared = {
+        "NOTICE-DENZI.txt": "docs/foss/NOTICE-DENZI.txt",
         "LICENSE.txt": "LICENSE", "COPYING.LIB.txt": "docs/audit/COPYING.LIB",
         "THIRD_PARTY_NOTICES.md": "docs/foss/OPEN_PLAYER_NOTICES.md",
         "WINDOWS-RUNTIME-SUPPLEMENT.txt": UPSTREAM + "LICENSE.windows-runtime-supplement.txt",
@@ -100,7 +108,7 @@ def check_notices(inventory, public, portable):
                      "LLVM-libcxx-LICENSE.TXT", "LLVM-libcxxabi-LICENSE.TXT", "LLVM-libunwind-LICENSE.TXT",
                      "LLVM-compiler-rt-LICENSE.TXT"):
         shared[filename] = UPSTREAM + filename
-    expected = {base + "Notices/" + name: source for base in ("", "Games/Classic/", "Games/Expanded/")
+    expected = {base + "Notices/" + name: source for base in (("",) if portable else ("", GAME))
                 for name, source in shared.items()}
     if portable:
         expected.update({"Notices/EDITOR_NOTICES.md": "docs/foss/EDITOR_NOTICES.md",
@@ -149,8 +157,10 @@ def graph(scope, inventories, commit, archives, binary_hashes, rows):
         if ref in names:
             name, version = names[ref], VERSION
             role = role.replace("Dungeon Craft code", PRODUCT + " code")
+        if scope == "Player":
+            sources = [s.replace("Portable/" + DESIGN, "Player/" + GAME) for s in sources]
         if ref == "media" and scope == "Player":
-            name = "The Hollow Crypt artwork and adventure"
+            name = "Galactic Expedition adventure and media"
             sources = sources[1:]
             children = [n for n in children if n not in ("starter", "mapart")]
         if ref == "llvm-cxx" and scope != "Reviewed":
@@ -159,8 +169,6 @@ def graph(scope, inventories, commit, archives, binary_hashes, rows):
             role = "Source-built Windows x86 DLL. SDL project license and additional per-file notices."
         props = [{"name": "dcr:role", "value": role}]
         for source in sources:
-            if scope == "Player" and source.startswith("Portable/Games/"):
-                source = "Player/" + source.removeprefix("Portable/")
             package, path = source.split("/", 1)
             require(path in inventories[package], "Missing evidence: " + source)
             props.append({"name": "dcr:evidence", "value": source})
@@ -223,13 +231,18 @@ def generate(args, stack, tmp):
                "gitFilesInBothSources": check_source(public, files, args.commit)}
     for label in ("Portable", "Player"):
         inv = inventories[label]
-        roles = {**{n: r for r, n in BINS.items()}, "HollowCrypt.exe": "player"}
+        roles = {n: r for r, n in BINS.items()}
         paths = {n: roles[Path(n).name] for n in inv if n.lower().endswith((".exe", ".dll"))}
-        require(len(paths) == (10 if label == "Portable" else 4)
+        require(len(paths) == (6 if label == "Portable" else 2)
                 and all(inv[n] == binary[r] for n, r in paths.items()), f"Binary inventory: {label}")
         receipt[label] = {"media": check_media(zips[label], inv, label == "Portable"),
                           "sourceNotices": check_notices(inv, inventories["Public-Source"], label == "Portable"),
                           "binaries": paths}
+    for n, h in inventories["Public-Source"].items():
+        if n.startswith("demos/GalacticExpedition/Adventure.dsn/"):
+            rel = n.split("/", 3)[3]
+            require(portable[DESIGN + rel] == inventories["Player"][GAME + rel] == h,
+                    "Editable and exported demos differ from source: " + rel)
     upstream = json.loads(corresponding.read("Dependency-Source/upstream.json"))
     deps = {k.removeprefix("Dependency-Source/"): h for k, h in files.items() if k.startswith("Dependency-Source/")}
     require({row["file"]: row["sha256"] for row in upstream}
@@ -266,8 +279,8 @@ def generate(args, stack, tmp):
                      or (k.startswith("Dependency-Source/") and k.endswith((".md", ".json", ".txt"))
                          and not k.endswith("SHA256SUMS.txt"))})
     for name in portable:
-        if name.startswith(("Games/Classic/", "Editor/TemplateDesign.dsn/", "Editor/EditorResources/")) \
-                and Path(name).name.startswith(("NOTICE", "LICENSE")):
+        if name.startswith((DESIGN, "Editor/TemplateDesign.dsn/", "Editor/EditorResources/")) \
+                and Path(name).name.startswith(("NOTICE", "LICENSE", "Attribution")):
             evidence["Portable/" + name] = zips["Portable"].read(name)
     evidence["review.json"] = pretty(receipt)
     evidence["mingw-headers.json"] = pretty(review)

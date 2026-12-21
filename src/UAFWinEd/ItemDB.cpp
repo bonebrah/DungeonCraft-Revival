@@ -1,5 +1,6 @@
 /******************************************************************************
 * Filename: ItemDB.cpp
+* Modified 2026-12-21: validate class hit-die and spell table imports before assignment.
 * Modified 2026-11-26: stage ability imports and report named duplicate or excess records.
 * Copyright (c) 2000, UAF Development Team (email CocoaSpud@hotmail.com)
 *
@@ -38,6 +39,8 @@
 #include "ConfigFile.h"
 #include "level.h"
 #include "GlobalData.h"
+#include <cstdlib>
+#include <vector>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -7639,6 +7642,62 @@ static void DbaseclassSkillAdjScript(CONFIG_PKT *pkt)
   NotImplemented(0x5e776ca9, false);
 };
 
+// Only these six abilities are recognized by the runtime score lookup.
+extern const CString Ability_Strength, Ability_Intelligence, Ability_Wisdom;
+extern const CString Ability_Dexterity, Ability_Constitution, Ability_Charisma;
+
+static bool ScoreName(const CString& name)
+{
+  return name == Ability_Strength || name == Ability_Intelligence ||
+         name == Ability_Wisdom || name == Ability_Dexterity ||
+         name == Ability_Constitution || name == Ability_Charisma;
+}
+
+static bool TableName(const char *&src, CString& name, bool allowEnd = false)
+{
+  const char *comma = strchr(src, ',');
+  // All-zero HP tables are exported with just the ability and no comma.
+  if (!comma && !allowEnd) return false;
+  name = comma ? CString(src, int(comma-src)) : CString(src);
+  name.TrimLeft();
+  name.TrimRight();
+  src = comma ? comma + 1 : src + strlen(src);
+  return !name.IsEmpty();
+}
+
+// An out-of-range strtol result also exceeds every accepted byte range.
+// Leave the delimiter to the caller so an incomplete pair cannot look complete.
+static bool TableNumber(const char *&src, int& value, int low, int high)
+{
+  char *end;
+  const long n = strtol(src, &end, 10);
+  if (end == src || n < low || n > high) return false;
+  while (*end == ' ' || *end == '\t') ++end;
+  if (*end && *end != ',') return false;
+  value = static_cast<int>(n);
+  src = end;
+  return true;
+}
+
+// Preserve the legacy repeat-last shorthand for omitted cells. Validate the
+// entire row before changing the database and never write past its width.
+template<size_t N>
+static bool TableRow(const char *src, int (&values)[N], int low, int high)
+{
+  int last = 0;
+  for (size_t i=0; i<N; ++i)
+  {
+    if (i && *src == ',') ++src;
+    while (*src == ' ' || *src == '\t') ++src;
+    if (*src && *src != ',')
+    {
+      if (!TableNumber(src, last, low, high)) return false;
+    }
+    values[i] = last;
+  }
+  return *src == 0;
+}
+
 static void DbaseclassSpellBonusAbility(CONFIG_PKT *pkt)
 {
   if (pkt->IsStoring)
@@ -7646,6 +7705,11 @@ static void DbaseclassSpellBonusAbility(CONFIG_PKT *pkt)
     pkt->value = tempBASECLASS.m_spellBonusAbility;
     return;
   };
+  if (!pkt->value.IsEmpty() && !ScoreName(pkt->value))
+  {
+    pkt->status = CONFIG_STAT_value;
+    return;
+  }
   tempBASECLASS.m_spellBonusAbility = pkt->value;
 };
 
@@ -7683,28 +7747,29 @@ static void DbaseclassBonusSpells(CONFIG_PKT *pkt)
     return;
   };
   {
-    int prime, n, values[2];
-    const char *src;
-    src = (LPCSTR)pkt->value;
-    src = DecodeArray(pkt, src, values, 1);
-    if (pkt->status != CONFIG_STAT_ok) return;
-    if (   (values[0] > HIGHEST_CHARACTER_PRIME) 
-        || (values[0] < 1))
+    const char *src = (LPCSTR)pkt->value;
+    int prime;
+    std::vector<BYTE> row;
+    if (!TableNumber(src, prime, 1, HIGHEST_CHARACTER_PRIME) || *src != ',')
     {
       pkt->status = CONFIG_STAT_value;
       return;
-    };
-    prime = values[0];
-    while (*src != 0)
+    }
+    while (*src)
     {
-      src = DecodeArray(pkt, src, values, 2);
-      if (pkt->status != CONFIG_STAT_ok) return;
-      n = tempBASECLASS.m_bonusSpells.GetSize();
-      tempBASECLASS.m_bonusSpells.SetSize(n+3);
-      tempBASECLASS.m_bonusSpells[n] = prime;
-      tempBASECLASS.m_bonusSpells[n+1] = values[0];
-      tempBASECLASS.m_bonusSpells[n+2] = values[1];
-    };
+      int bonus, tier;
+      ++src;
+      if (!TableNumber(src, bonus, 0, 255) || *src != ',' ||
+          !TableNumber(++src, tier, 1, MAX_SPELL_LEVEL))
+      {
+        pkt->status = CONFIG_STAT_value;
+        return;
+      }
+      row.push_back(prime);
+      row.push_back(bonus);
+      row.push_back(tier);
+    }
+    for (BYTE value : row) tempBASECLASS.m_bonusSpells.Add(value);
   };
 };
 
@@ -7747,11 +7812,16 @@ static void DbaseclassMaxSpellLevelByPrime(CONFIG_PKT *pkt)
   };
   {
     SCHOOL_ID schoolID;
-    const char *src;
-    src = (LPCTSTR)pkt->value;
+    ABILITY_ID abilityID;
+    const char *src = (LPCTSTR)pkt->value;
     int values[HIGHEST_CHARACTER_PRIME];
+    if (!TableName(src, schoolID) || !TableName(src, abilityID) ||
+        !ScoreName(abilityID) || !*src || !TableRow(src, values, 0, MAX_SPELL_LEVEL))
+    {
+      pkt->status = CONFIG_STAT_value;
+      return;
+    }
     CASTING_INFO *pCastingInfo;
-    src = GetPrefix(pkt, src, &schoolID);
     pCastingInfo = tempBASECLASS.GetCastingInfo(schoolID);
     if (pCastingInfo == NULL)
     {
@@ -7760,8 +7830,7 @@ static void DbaseclassMaxSpellLevelByPrime(CONFIG_PKT *pkt)
       tempBASECLASS.Add(castingInfo);
       pCastingInfo = tempBASECLASS.GetCastingInfo(schoolID);
     };
-    src = GetPrefix(pkt, src, &pCastingInfo->primeAbility);
-    src = DecodeArray(pkt, src, values, HIGHEST_CHARACTER_PRIME);
+    pCastingInfo->primeAbility = abilityID;
     for (i=0; i<HIGHEST_CHARACTER_PRIME; i++)
     {
       pCastingInfo->m_maxSpellLevelsByPrime[i] = values[i];
@@ -7809,11 +7878,15 @@ static void DbaseclassMaxNumSpellsByPrime(CONFIG_PKT *pkt)
   {
     SCHOOL_ID schoolID;
     ABILITY_ID abilityID;
-    const char *src;
-    src = (LPCTSTR)pkt->value;
+    const char *src = (LPCTSTR)pkt->value;
     int values[HIGHEST_CHARACTER_PRIME];
+    if (!TableName(src, schoolID) || !TableName(src, abilityID) ||
+        !ScoreName(abilityID) || !*src || !TableRow(src, values, 0, 255))
+    {
+      pkt->status = CONFIG_STAT_value;
+      return;
+    }
     CASTING_INFO *pCastingInfo;
-    src = GetPrefix(pkt, src, &schoolID);
     pCastingInfo = tempBASECLASS.GetCastingInfo(schoolID);
     if (pCastingInfo == NULL)
     {
@@ -7822,9 +7895,7 @@ static void DbaseclassMaxNumSpellsByPrime(CONFIG_PKT *pkt)
       tempBASECLASS.Add(castingInfo);
       pCastingInfo = tempBASECLASS.GetCastingInfo(schoolID);
     };
-    src = GetPrefix(pkt, src, &abilityID);
     pCastingInfo->primeAbility = abilityID;
-    src = DecodeArray(pkt, src, values, HIGHEST_CHARACTER_PRIME);
     for (i=0; i<HIGHEST_CHARACTER_PRIME; i++)
     {
       pCastingInfo->m_maxSpellsByPrime[i] = values[i];
@@ -7884,18 +7955,17 @@ static void DbaseclassBaseSpellLevels(CONFIG_PKT *pkt)
     return;
   };
   {
-    int values[HIGHEST_CHARACTER_LEVEL];
+    int values[MAX_SPELL_LEVEL];
     int level;
     SCHOOL_ID schoolID;
     if (pkt->value.IsEmpty()) return;
     const char *src = (LPCSTR)pkt->value;
-    src = DecodeArray(pkt, src, &level, 1);
-    if ( (level < 1) || (level > HIGHEST_CHARACTER_LEVEL) )
+    if (!TableNumber(src, level, 1, HIGHEST_CHARACTER_LEVEL) || *src != ',' ||
+        !TableName(++src, schoolID) || !*src || !TableRow(src, values, 0, 255))
     {
       pkt->status = CONFIG_STAT_value;
       return;
-    };
-    src = GetPrefix(pkt, src, &schoolID);
+    }
     CASTING_INFO *pCastingInfo;
     pCastingInfo = tempBASECLASS.GetCastingInfo(schoolID);
     if (pCastingInfo == NULL)
@@ -7905,8 +7975,7 @@ static void DbaseclassBaseSpellLevels(CONFIG_PKT *pkt)
       tempBASECLASS.Add(castingInfo);
       pCastingInfo = tempBASECLASS.GetCastingInfo(schoolID);
     };
-    src = DecodeArray(pkt, src, values, HIGHEST_CHARACTER_LEVEL);
-    for (i=0; i<HIGHEST_CHARACTER_LEVEL; i++)
+    for (i=0; i<MAX_SPELL_LEVEL; i++)
     {
       pCastingInfo->m_spellLimits[level-1][i] = values[i];
     };
@@ -8185,24 +8254,18 @@ void DclassHitDiceLevelBonus(CONFIG_PKT *pkt)
     return;
   };
   {
-    const char *src;
+    const char *src = (LPCTSTR)pkt->value;
     HIT_DICE_LEVEL_BONUS hdlb;
     int values[HIGHEST_CHARACTER_PRIME];
-    src = (LPCTSTR)pkt->value;
-    int k;
-    CString temp;
-    //tempCLASS.hitDiceBonusAbility = r;
-    //src = GetPrefix(pkt, src, &tempCLASS.hitDiceBonusAbility);
-    src = GetPrefix(pkt, src, &temp);
-    hdlb.baseclassID = temp;
-    src = GetPrefix(pkt, src, &temp);
-    hdlb.ability = temp;
-    src = DecodeArray(pkt, src, values, HIGHEST_CHARACTER_PRIME);
-    for (k=0; k<HIGHEST_CHARACTER_PRIME; k++)
+    if (!TableName(src, hdlb.baseclassID) ||
+        !TableName(src, hdlb.ability, true) || !ScoreName(hdlb.ability) ||
+        !TableRow(src, values, -128, 127))
     {
-      //tempCLASS.hitDiceBonusValues[k] = values[k];
-      hdlb.bonusValues[k] = values[k];
-    };
+      pkt->status = CONFIG_STAT_value;
+      return;
+    }
+    for (int k=0; k<HIGHEST_CHARACTER_PRIME; k++)
+      hdlb.bonusValues[k] = static_cast<char>(values[k]);
     tempCLASS.hitDiceLevelBonus.Add(hdlb);
   };
 }
@@ -8227,22 +8290,17 @@ void DclassHitDiceBonus(CONFIG_PKT *pkt)
     return;
   };
   {
-    const char *src;
+    const char *src = (LPCTSTR)pkt->value;
     HIT_DICE_LEVEL_BONUS hdlb;
     int values[HIGHEST_CHARACTER_PRIME];
-    src = (LPCTSTR)pkt->value;
-    int k;
-    CString temp;
-    //tempCLASS.hitDiceBonusAbility = r;
-    //src = GetPrefix(pkt, src, &tempCLASS.hitDiceBonusAbility);
-    src = GetPrefix(pkt, src, &temp);
-    hdlb.ability = temp;
-    src = DecodeArray(pkt, src, values, HIGHEST_CHARACTER_PRIME);
-    for (k=0; k<HIGHEST_CHARACTER_PRIME; k++)
+    if (!TableName(src, hdlb.ability, true) || !ScoreName(hdlb.ability) ||
+        !TableRow(src, values, -128, 127))
     {
-      //tempCLASS.hitDiceBonusValues[k] = values[k];
-      hdlb.bonusValues[k] = values[k];
-    };
+      pkt->status = CONFIG_STAT_value;
+      return;
+    }
+    for (int k=0; k<HIGHEST_CHARACTER_PRIME; k++)
+      hdlb.bonusValues[k] = static_cast<char>(values[k]);
     if (tempCLASS.GetCount() == 0)
     {
       hdlb.baseclassID = "";  // Filled in when baseclasses are defined

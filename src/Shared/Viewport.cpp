@@ -106,6 +106,7 @@ int MapPartyY;
 //      =  x1,   y1,  x2,       y2
 RECT VertBarSrc      = {  1,  1,  13, 457 }; // Can be overridden by config.txt
 static bool explicitShortBar = false;
+static bool explicitCombatMiddle = false;
 RECT VertBarSrcShort = { 21,  1,  32, 323 }; // Can be overridden by config.txt
 RECT VertBarSrc2      = {  -1,  -1,  -1, -1 }; // manikus 6-5-12
 
@@ -920,7 +921,8 @@ void ConfigureArtCoords()
     VertBarRightX = x1; VertBarRightY = y1;
   }
 
-  if (ConfigFile.FindTokens("VERT_BAR_COMBAT_MIDDLE", x1, y1))
+  explicitCombatMiddle = ConfigFile.FindTokens("VERT_BAR_COMBAT_MIDDLE", x1, y1);
+  if (explicitCombatMiddle)
   {
     VertBarCombatMidX = x1; VertBarCombatMidY = y1;
   }
@@ -4208,7 +4210,11 @@ void displayCombatBorders(BOOL displayMiddleBar)
   {
     Strip post = interfaceStrip(v, VertBarCombatSrcShort, VertBarCombatMidX, VertBarCombatMidY);
     post.join(top, bottom);
-    blitStrip(v, post);
+    // The legacy fallback can run through playable tiles. Respect an authored
+    // position, but never draw an implicit divider over the combat clip.
+    RECT overlap;
+    if (explicitCombatMiddle || !::IntersectRect(&overlap, &post.dst, &GetCombatRect()))
+      blitStrip(v, post);
   }
 }
 #endif

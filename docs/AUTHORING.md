@@ -1,8 +1,8 @@
 # Create an adventure with Dungeon Craft Revival
 
-[Download the Dungeon Craft Revival v1.0.1 portable editor kit](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Portable.zip) or [build it from source](BUILD.md).
+[Download the Dungeon Craft Revival v1.0.2 portable editor kit](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-Portable.zip) or [build it from source](BUILD.md).
 
-In File Explorer, right-click the ZIP and choose **Extract All…**. Open the new writable folder containing the three command files and `README.txt`. **Open Editor.cmd** opens `Designs/The Hollow Crypt.dsn`. Keep a separate copy of that folder if you want to experiment with its maps, resources or events.
+In File Explorer, right-click the ZIP and choose **Extract All…**. Open the new writable folder containing two command files and `README.txt`. **Open Editor.cmd** opens `Designs/Galactic Expedition.dsn`. Keep a separate copy of that folder if you want to experiment with its maps, resources or events.
 
 1. In the editor, choose **File → New** and create a design in a new directory. The portable editor uses `Editor/TemplateDesign.dsn` as its starter. Leave the template intact so you can create more adventures.
 2. Open a level and select a wall slot. Use **Generate Wall from Texture…** in the wall selection dialog to turn a texture into the perspective wall sheet. Select the wall and paint edges on the map. Check the first-person preview as you edit.
@@ -12,6 +12,6 @@ In File Explorer, right-click the ZIP and choose **Extract All…**. Open the ne
 
 The DCR editor takes its verified companion from `Editor/TemplateDesign.dsn/DungeonCraftRevival.exe`. Your export can use a game-specific filename. Check the adventure title in the gameplay window. Windows file properties identify the underlying Dungeon Craft Revival Player.
 
-Keep each adventure's `Data`, `Resources` and `Saves` together. Use a copy when testing changes to an established game. The portable package's `Games/Classic` and `Games/Expanded` folders have separate playable editions of *The Hollow Crypt*. Use the player's **Display** menu to change scaling or switch between windowed and borderless fullscreen. Toggle fullscreen with **Alt+Enter**.
+Keep each adventure’s `Data`, `Resources` and `Saves` together. **Play Galactic Expedition.cmd** runs the editable design in the portable kit. The separate Player ZIP runs a standalone export. Use the player’s **Display** menu to change scaling. **Alt+Enter** toggles fullscreen.
 
-Include credit and license information for original or third-party assets that you distribute. The editor's package includes an example under `Distribution` and specific DENZI credits. Export produces a manifest identifying the companion player and copied files. The stock export notice calls for review of each independently authored game and its resources. [DENZI credits](../demos/HollowCrypt/Notices/NOTICE-DENZI.txt) · [Player notices](foss/OPEN_PLAYER_NOTICES.md)
+Include credit and license information for any assets you distribute. Check the export manifest for the player and copied files. Review your own resources separately. [Demo credits](../demos/GalacticExpedition/Adventure.dsn/Attribution.md) · [Player notices](foss/OPEN_PLAYER_NOTICES.md)

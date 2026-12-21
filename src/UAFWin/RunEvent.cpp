@@ -15094,6 +15094,8 @@ void COMBAT_EVENT_DATA::OnInitialEvent(void)
 
   ClearFormattedText(textData);
   currPic.Clear();
+  // The surface loader releases exploration audio even without a welcome event.
+  m_stoppedSounds = true;
   if (!LoadOffscreenCombatSurfaces(m_UseOutdoorMap))
   {
     WriteDebugString("LoadOffscreenCombatSurfaces failed\n");
@@ -15296,7 +15298,7 @@ void COMBAT_EVENT_DATA::ChangeToTaskState(TASKSTATE state)
     {    
       POSITION pos = bgSounds.backgroundSounds.sounds.GetHeadPosition();
       while (pos != NULL)
-        pSndMgr->QueueBgndSound(bgSounds.backgroundSounds.sounds.GetNext(pos), TRUE);
+        pSndMgr->QueueBgndSound(bgSounds.backgroundSounds.sounds.GetNext(pos), FALSE);
     }  
     PushEvent(new DO_NOTHING_EVENT, DeleteEvent);
     break;
@@ -16046,6 +16048,8 @@ void COMBAT_EVENT_DATA::ChangeToTaskState(TASKSTATE state)
     break;
 
   case TASK_CombatOver:
+    // End the encounter playlist before results, independently of art reloading.
+    StopBackgroundMusic();
     PushEvent(new COMBAT_RESULTS_MENU_DATA(this), DeleteEvent);
     break;
 
@@ -16301,7 +16305,7 @@ void COMBAT_EVENT_DATA::OnReturnToTopOfQueue(void)
     break;
 
   case TASK_CombatStartBgMusic:
-    pSndMgr->PlayBgndQueue();
+    if (pSndMgr != NULL) pSndMgr->PlayBgndQueue();
     //combatData.UpdateCombat();  // Get the first combatant ready
     {
       overallCombatState OCS;

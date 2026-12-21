@@ -1,0 +1,2036 @@
+{
+  "version": 1,
+  "sources": {
+    "starter": {
+      "author": "Dungeon Craft continuation contributors",
+      "title": "Tideglass, Bellwatch and Texture Gallery",
+      "url": "https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.1",
+      "license": "CC0-1.0"
+    },
+    "space": {
+      "author": "Viktor Hahn (Unnamed), with space ship models by greyoxide, Michael Davies and Viktor Hahn",
+      "title": "Space Ship Images",
+      "url": "https://opengameart.org/content/space-ship-images",
+      "license": "CC-BY-3.0"
+    },
+    "roach": {
+      "author": "Danimal and Atmostatic",
+      "title": "Roach, game-ready and animated",
+      "url": "https://opengameart.org/content/roach-game-ready-and-animated",
+      "license": "CC-BY-SA-3.0"
+    },
+    "robot": {
+      "author": "piacenti",
+      "title": "Robot",
+      "url": "https://opengameart.org/content/robot-5",
+      "license": "CC-BY-3.0"
+    },
+    "misc": {
+      "author": "practicing01",
+      "title": "Misc Robot",
+      "url": "https://opengameart.org/content/misc-robot",
+      "license": "CC0-1.0"
+    },
+    "box": {
+      "author": "rubberduck",
+      "title": "Sci-Fi Container",
+      "url": "https://opengameart.org/content/sci-fi-container",
+      "license": "CC0-1.0"
+    },
+    "plants": {
+      "author": "rubberduck",
+      "title": "Free isometric plants-pack",
+      "url": "https://opengameart.org/content/free-isometric-plants-pack",
+      "license": "CC0-1.0"
+    },
+    "ships": {
+      "author": "Kenney",
+      "title": "Space Shooter Redux",
+      "url": "https://opengameart.org/content/space-shooter-redux",
+      "license": "CC0-1.0"
+    },
+    "expansion": {
+      "author": "Kenney",
+      "title": "Space Shooter Extension",
+      "url": "https://kenney.nl/assets/space-shooter-extension",
+      "license": "CC0-1.0"
+    },
+    "fonts": {
+      "author": "Kenney",
+      "title": "Kenney Fonts, Future and Pixel",
+      "url": "https://kenney.nl/assets/kenney-fonts",
+      "license": "CC0-1.0"
+    },
+    "caves": {
+      "author": "Kenney",
+      "title": "Roguelike Caves & Dungeons",
+      "url": "https://kenney.nl/assets/roguelike-caves-dungeons",
+      "license": "CC0-1.0"
+    },
+    "rts": {
+      "author": "Kenney",
+      "title": "Sci-Fi RTS",
+      "url": "https://kenney.nl/assets/sci-fi-rts",
+      "license": "CC0-1.0"
+    },
+    "town": {
+      "author": "Kenney",
+      "title": "Tiny Town",
+      "url": "https://kenney.nl/assets/tiny-town",
+      "license": "CC0-1.0"
+    },
+    "food": {
+      "author": "Kenney",
+      "title": "Food Kit",
+      "url": "https://kenney.nl/assets/food-kit",
+      "license": "CC0-1.0"
+    },
+    "planet": {
+      "author": "Screaming Brain Studios",
+      "title": "Tiny Planet Pack",
+      "url": "https://opengameart.org/content/tiny-planet-pack",
+      "license": "CC0-1.0"
+    },
+    "sky": {
+      "author": "Screaming Brain Studios",
+      "title": "Seamless Space Backgrounds",
+      "url": "https://opengameart.org/content/seamless-space-backgrounds",
+      "license": "CC0-1.0"
+    },
+    "land": {
+      "author": "Screaming Brain Studios",
+      "title": "Planet Surface Backgrounds 2",
+      "url": "https://screamingbrainstudios.itch.io/planet-surface-backgrounds-2",
+      "license": "CC0-1.0"
+    },
+    "crew": {
+      "author": "Loregret",
+      "title": "Pixel-Art Portrait Pack",
+      "url": "https://loregret.itch.io/pixel-art-portrait-pack",
+      "license": "CC0-1.0"
+    },
+    "suit": {
+      "author": "Master484",
+      "title": "Space Soldier",
+      "url": "https://opengameart.org/content/space-soldier-m484-games",
+      "license": "CC0-1.0"
+    },
+    "bot": {
+      "author": "Foozle",
+      "title": "Sci-Fi Lab Droids",
+      "url": "https://foozlecc.itch.io/sci-fi-lab-droids",
+      "license": "CC0-1.0"
+    },
+    "denzi": {
+      "author": "DENZI",
+      "title": "Public Domain Art, CC0 sheets",
+      "url": "https://opengameart.org/content/denzis-public-domain-art",
+      "license": "CC0-1.0"
+    },
+    "android": {
+      "author": "Umplix",
+      "title": "Android Assault",
+      "url": "https://opengameart.org/content/android-assault",
+      "license": "CC0-1.0"
+    },
+    "barren": {
+      "author": "Tsorthan Grove",
+      "title": "Barren Planet, loop",
+      "url": "https://opengameart.org/content/barren-planet",
+      "license": "CC0-1.0"
+    },
+    "smack": {
+      "author": "Jordan Irwin (AntumDeluge)",
+      "title": "Thwack Sounds, no. 05",
+      "url": "https://opengameart.org/content/thwack-sounds",
+      "license": "CC0-1.0"
+    },
+    "scan": {
+      "author": "bart",
+      "title": "18 Random Video Game Sound Effects, trekscan",
+      "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
+      "license": "CC0-1.0"
+    },
+    "steam": {
+      "author": "bart",
+      "title": "Steam Release Sounds, marker 1",
+      "url": "https://opengameart.org/content/steam-release-sounds",
+      "license": "CC0-1.0"
+    },
+    "spaceSong": {
+      "author": "maxstack",
+      "title": "Through Space",
+      "url": "https://opengameart.org/content/through-space",
+      "license": "CC-BY-SA-3.0"
+    },
+    "andromeda": {
+      "author": "Devlin Bataric, Music Weeklies",
+      "title": "Space of Unknown Andromeda, RPG Title Screen Music Pack, track 09",
+      "url": "https://opengameart.org/content/rpg-title-screen-music-pack",
+      "license": "CC-BY-4.0"
+    },
+    "thrust": {
+      "author": "Matthew Pablo",
+      "title": "Thrust Sequence",
+      "url": "https://opengameart.org/content/thrust-sequence",
+      "license": "CC-BY-3.0"
+    },
+    "step": {
+      "author": "Blender Foundation",
+      "title": "Grass Foot Step Sounds (Yo Frankie!), left",
+      "url": "https://opengameart.org/content/grass-foot-step-sounds-yo-frankie",
+      "license": "CC-BY-3.0"
+    },
+    "boom": {
+      "author": "Retimer, WrathGames Studio",
+      "title": "WGS Sound FX – Explosion 1",
+      "url": "https://opengameart.org/content/wgs-sound-fx-explosion-1",
+      "license": "CC-BY-3.0"
+    }
+  },
+  "files": [
+    {
+      "path": "Resources/AdvancedNavModule.png",
+      "sha256": "a1af883330d6cda18371ef9668a533dad721bb3cfdc3c7cdc9ecede5e0cc1e4f",
+      "bytes": 33105,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AlienTech1.png",
+      "sha256": "dcc39d8883582b6b35243cfbf00dc73a62376c555f46243dd08c207581c46380",
+      "bytes": 29347,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AlienTech2-frame2.png",
+      "sha256": "79f01cead38c8ad9e3de5fc77b15b0f037543bae7d18be467bd6db6a237fc7f0",
+      "bytes": 29515,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AlienTech2.png",
+      "sha256": "0dad8313962456776b8612ec9732306de57fc7fe02ef148f1eb384c960300397",
+      "bytes": 17448,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/ancientprotector.png",
+      "sha256": "8487c95a628c626b9b0231dc29d26db08209b658a4140319febf24bd988622f7",
+      "bytes": 57634,
+      "sources": [
+        "robot"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/android_assault.wav",
+      "sha256": "d752ef976f33a0ee2a74294fe0a838abee3ef0cf7c2e01523f6b631f3fa3487b",
+      "bytes": 26189824,
+      "sources": [
+        "android"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/animatedcamp.png",
+      "sha256": "dd3dcc1140729c7e32e3b45ba437a664f8056dcaff81562c849ad239d2f0e1f9",
+      "bytes": 58040,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AreaViewArt-space.png",
+      "sha256": "1b88c7de2193143d12bdde138677372f494c825eb4eda4d146e6019f10912f61",
+      "bytes": 1256,
+      "sources": [
+        "ships",
+        "expansion",
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AreaViewArt-test.png",
+      "sha256": "1b88c7de2193143d12bdde138677372f494c825eb4eda4d146e6019f10912f61",
+      "bytes": 1256,
+      "sources": [
+        "ships",
+        "expansion",
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AreaViewArt.png",
+      "sha256": "1b88c7de2193143d12bdde138677372f494c825eb4eda4d146e6019f10912f61",
+      "bytes": 1256,
+      "sources": [
+        "ships",
+        "expansion",
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AreaViewZoneArt-2.png",
+      "sha256": "7c8ef19a6fb0df16d801519450db44c5a22ec32c373ea88ea49542b2482e9d63",
+      "bytes": 1099,
+      "sources": [
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/AreaViewZoneArt.png",
+      "sha256": "20410b6f1a17f5e0e22f229ea95b6e14012eeb43297b5e1314b3faa1b1e4093e",
+      "bytes": 917,
+      "sources": [
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Asteroid-Surface.png",
+      "sha256": "7ac03fe30e3e497f36e4fa4f6dfe8adcfeeae7a811613b5629bdc4110f1beab2",
+      "bytes": 128869,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Automaton.png",
+      "sha256": "6f63d419a705efd7ab3c6ece6364d759ab89dda110ffab8daa1db0870684091d",
+      "bytes": 1009,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/barren_planet_loop.mp3",
+      "sha256": "b009794a1eb5322794dfae9d2ca24e4b3b14ea71bc8aeff75970cd498f0b7283",
+      "bytes": 2104860,
+      "sources": [
+        "barren"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Binder.png",
+      "sha256": "7a5312a2a643bfb3dad876a1cd3400ae79313298d90e3d375244b283779a09dd",
+      "bytes": 611,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/biostalker.png",
+      "sha256": "f7f0f842a35790cf5c74f6dd625aea1ae83fd090cd997c0cf3684b9c0e951a77",
+      "bytes": 1765,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/border_Horizontal.png",
+      "sha256": "1e10e3a9bb31b6eb4063d08cccc9c5a0ade79b34597421955064eead8525d36f",
+      "bytes": 546,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/border_Vertical.png",
+      "sha256": "7653a9813d926baecc4d76840bb1d07f6a7eef3c060cfdc7684f194576270bbe",
+      "bytes": 976,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/border_Viewport.png",
+      "sha256": "b614d9fa7b4a04cecf502da50759872bcbe51fa2e6036e9816be9e23f9ad2575",
+      "bytes": 1274,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/BrassKite.png",
+      "sha256": "c1f72fd0a8a97de7c873fa83c557ada234a1b76aec2c396e5a5e463463f49837",
+      "bytes": 559,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Camp-Image.png",
+      "sha256": "a88be363b66e715820665bf1080eb3df4680ab4a6118bfcfce399fbfae8a39fd",
+      "bytes": 53514,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cave-1-backdrop.png",
+      "sha256": "34797c653aeaf9296282da5becc559fe6b3e15ec965f6d03a2721b2382f4461b",
+      "bytes": 7468,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Cave-Door.png",
+      "sha256": "1415ab8c7170483e3384c337f0f19dac51efbb8f6c851c170007103ea8a26a01",
+      "bytes": 4733,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cave-wall-indoor.png",
+      "sha256": "58f439614760f2015d14613b9750786c7ef5af6674d99e3ed9e5f1feb0027bef",
+      "bytes": 5832,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Cave_Wall_Front-Final.png",
+      "sha256": "b42e8d794de8b2beff784f739c9b7151c0fee817215978ddac74ea187bb9a6aa",
+      "bytes": 7346,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Cave_Wall_Front-Final2.png",
+      "sha256": "0ba91b5e98a9b4d1bdbd314aaab7eaeb2cbebb171c5fd67443c7c22130f84daa",
+      "bytes": 7416,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/combat_Dungeon.png",
+      "sha256": "bf56fe25881b891a73c1853824190cb940499c8b6276d4caf9095137de3dda53",
+      "bytes": 984,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/combat_indoors.png",
+      "sha256": "a83dd7e17b75b701b21382f5c6b7ea6ca47ba4f2640ad12bfb43141fd89a7410",
+      "bytes": 9071,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/combat_Wilderness.png",
+      "sha256": "67a488647a9a932302f898f4a9819557be5e46579e2890b709e5ed4165410b7f",
+      "bytes": 1249,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/crate.png",
+      "sha256": "308e27217f2c910fa668ffb593d511cf8ba39739fe2604ea880f1c3a5506980d",
+      "bytes": 66252,
+      "sources": [
+        "box"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Credits.png",
+      "sha256": "dd69eae3b493ccbe708346a4203b9c2f260f315526839b118230f9363ff54eaa",
+      "bytes": 390693,
+      "sources": [
+        "space",
+        "fonts"
+      ],
+      "license": "CC-BY-3.0 AND CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cursor_Arrows.png",
+      "sha256": "677e8ecac01a0ac61663563ec2723382bbd56a1d65c2a4da40a854b64cf57efe",
+      "bytes": 584,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cursor_Combat.png",
+      "sha256": "bfeed7970299e994d9312f96345ebfda5130dab4b7c0b5ca6f7d084bbd7cc890",
+      "bytes": 184,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cursor_CombatDeath.png",
+      "sha256": "a9367bdbeaa176560b05473a91ee66e4aad8cae380793adf987b966782ffe9be",
+      "bytes": 235,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cursor_CombatDying.png",
+      "sha256": "bfeed7970299e994d9312f96345ebfda5130dab4b7c0b5ca6f7d084bbd7cc890",
+      "bytes": 184,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/cursor_CombatPetrified.png",
+      "sha256": "bfeed7970299e994d9312f96345ebfda5130dab4b7c0b5ca6f7d084bbd7cc890",
+      "bytes": 184,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/dark-crate.png",
+      "sha256": "31b8d2783f00494b817b46685f23db61c60188a494c3f349910c2a0ae40c9a43",
+      "bytes": 34378,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/dark-spaceship.png",
+      "sha256": "c1102e46f66ab476f9c08d84e0703a43c3d674bedec9c4caf0e9b785364603c8",
+      "bytes": 10742,
+      "sources": [
+        "land",
+        "sky",
+        "ships",
+        "expansion"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/death2.wav",
+      "sha256": "716307dba14a1b7b10eba20ecafd9ed80e184ac9b90630be4ab6a06e9bbecd74",
+      "bytes": 160362,
+      "sources": [
+        "scan"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/DefCPI.png",
+      "sha256": "534725b494680646f4598c2b219fbb15b63f7b891a2b7faa9e9e75d1da74752c",
+      "bytes": 409,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/derelict-ship.png",
+      "sha256": "b3efc8fab4708136fdb334f5e863163f96932e2f5225cc47accf54661e648682",
+      "bytes": 65879,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Devlin Bataric - RPG Title Screen Music Pack - 09 Space of Unknown Andromeda.mp3",
+      "sha256": "0650c117f640ef4bd4fe8b31780648c11169f4f71724f7aabe32305dcff406fd",
+      "bytes": 3876336,
+      "sources": [
+        "andromeda"
+      ],
+      "license": "CC-BY-4.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/egg.png",
+      "sha256": "b2a0b9c154cd0ae7ef6fe9c636f6ba32bbe9ff73a1707dec26003391bcdd90f2",
+      "bytes": 14391,
+      "sources": [
+        "food",
+        "town",
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/egg2.png",
+      "sha256": "3f960a2590f211cc2656e752b41fd0516bfbd0a92d9dc220ea139cc9ca11ecf0",
+      "bytes": 7271,
+      "sources": [
+        "food",
+        "town",
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/explosion1.mp3",
+      "sha256": "05921a3794edc29c75af821c2d66dc5697eeb0786f3b1c82e3d6829a0dc38432",
+      "bytes": 48343,
+      "sources": [
+        "boom"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_acidball_8dir.png",
+      "sha256": "fdc4f9929335dc7040da7b6a9f16145e54f66cd1d1d909ca7e1f35889b009deb",
+      "bytes": 1049,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_acidimpact.png",
+      "sha256": "1c93e6efb8ab55795d2aeb1b457ea1c94339287f8f9a01e824e6b3dd3ca2ad20",
+      "bytes": 2068,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_bash.png",
+      "sha256": "887db08d223795e2c04160508b85cd5300ac2a278b6fd344abb8db553933197d",
+      "bytes": 1307,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_bubble.png",
+      "sha256": "a6370084369215773cba5e91fcc5d8acddc7e30387901e1d943c4bc21e2613b4",
+      "bytes": 1570,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_bullet_8dir.png",
+      "sha256": "ed863f0a8849bdca6aecafabac97cb767eafe23b1342ccc176efd46a33104d81",
+      "bytes": 970,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_cut.png",
+      "sha256": "968d1ddd2020fd7d7afbc1076e8b6c7e5c10e97ef59780ca99b55e5b2bc45f2e",
+      "bytes": 516,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_exclaim.png",
+      "sha256": "9332fc31d087ebcad596e81624e30e10525012abb2b0f4c7c8adb94aa42422af",
+      "bytes": 1539,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_fireimpact.png",
+      "sha256": "ca591b3dcf4dd3766466f4b82edd40dd1e345aed6613318a59546b51b7dd49b2",
+      "bytes": 1507,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_firespark.png",
+      "sha256": "ff1592d69d02642d83433f9edce00b10991828b31d14808c5dc57d3673b1a368",
+      "bytes": 866,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_iceimpact.png",
+      "sha256": "44e61524cf080faec2ef118de0d7bfdc6fa13c7f60a1ba4cf36e983c580b6f21",
+      "bytes": 1677,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_icespark.png",
+      "sha256": "02405524f53b89505d58dd11be88ba9a6eabba24f8f93e6078415113d52ff7bb",
+      "bytes": 794,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_lightning.png",
+      "sha256": "68a6d6b941356de7f34afb4520a3ae0fa25ad4062692f6e2f739a3131d5e8a46",
+      "bytes": 809,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_pierce.png",
+      "sha256": "5cc5afb1db80432fc998f41d8372a4814ee2c75d862a70625fc0e94b27254a37",
+      "bytes": 810,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_poison.png",
+      "sha256": "c4b7148f9ce34acb438ee60fbbcc7ee8beec1faf3d24496b90ebc66d4e0de2bf",
+      "bytes": 1025,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_slash.png",
+      "sha256": "8aeb9ac604bb40aed0cc377398f25e96e70a96ca103dc49ba764ea39f1897aca",
+      "bytes": 577,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_slash2.png",
+      "sha256": "5ae681c63b3b571789a1e61ef0cef36ce3d961cf4e49da05139218caa41330d1",
+      "bytes": 571,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_smoke.png",
+      "sha256": "656592029b13b14d165106e7ecf084749f7126f31bb1cfe92d0361563faa3642",
+      "bytes": 1588,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_sparkle.png",
+      "sha256": "c7269a85e7c75eeb6b372a8d9afab8c0ba7cbf44271e33fe88db321cfad861b5",
+      "bytes": 1074,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_swing.png",
+      "sha256": "c974804dc5c843be5a589a2dd3c7fe26b4668a4138b6272885b81ee32e5f20ae",
+      "bytes": 637,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_voidball_8dir.png",
+      "sha256": "a51ada3f7109885a28d0ba964e5c27d046a9a07f81d919711d961f944f5b4fec",
+      "bytes": 1044,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_voidimpact.png",
+      "sha256": "3b6ebe9c87b6bec78c724529d2e8f44cf1c3dd1acff2d00e0e39ec4396fe06d6",
+      "bytes": 2014,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_voidspark.png",
+      "sha256": "5599740b095436260ec807e922da614890166b466861d7ccae5fb84fef3a32ac",
+      "bytes": 1056,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/fx_tg_zap_8dir.png",
+      "sha256": "619170f24b687f22e9ed72fa83c1760ac0a27b8cc7720f713162abff2b4604a8",
+      "bytes": 1030,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/GalleryBanner.png",
+      "sha256": "e8ae4c434a3ffea35690f5c358d3c3d4f096af3a4a0760868890f25638ba12f7",
+      "bytes": 3285,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/GalleryDoor.png",
+      "sha256": "124c900793099f1c3a198eebb9791e186bceb2e1b92b5c3250750ef64300cf38",
+      "bytes": 23633,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/GalleryFloor.png",
+      "sha256": "b9893e50209ee55deb96b8e2d0cd48ca13e78b6887dc3df71cc29915ca60f350",
+      "bytes": 23607,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/GalleryStone.png",
+      "sha256": "f4eb1b7863c3f5399edb2a8fb1edbbef257a90d7dcda7f8ff176b84a55ae62bd",
+      "bytes": 54816,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/gastrap.png",
+      "sha256": "019480ed030de17c81d0034037aac4811ad4e3dd7d7f38857e32063839945ec5",
+      "bytes": 42946,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/grassy-planet.png",
+      "sha256": "a24763b19f009a066a97444f990cb0336a6869cec11854fb1e7263c7e04b46de",
+      "bytes": 168670,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/green-backdrop.png",
+      "sha256": "ed6dc92e5708d6855ebe56406def7e4c96d542e245e52f1dba45a5737a31af6f",
+      "bytes": 16748,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/HeavyHelmt1.png",
+      "sha256": "9f8ad33b1d412d1dd909424ad60e7d07754b444966e63d7593e0a1256cdb2e06",
+      "bytes": 1010,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/icon_DefaultMonster.png",
+      "sha256": "07b5320c20adec8f3274c82232af32ee78e5b82fc57d72bdf8d86757f9bb6465",
+      "bytes": 437,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/iconBackground.png",
+      "sha256": "1858e7667bba0baf6a76492fc256e9d239a112c25afced6a7c198b433c5ca17a",
+      "bytes": 31511,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Infiltrator.png",
+      "sha256": "cfc899af5ba5379dd78db7df4f5eb032764bc4232f6680f62087c2a6dd23eae5",
+      "bytes": 1036,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/intro.mp3",
+      "sha256": "4d7e57b53c54a4cf5295f00e1eeb3df47673d0adfaf274f7cc6e2a3df861acfe",
+      "bytes": 31389,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Keeper.png",
+      "sha256": "2ee2313f4796bffa6289f434934bc6fd1ed31b5a18e870d0ec8dcdcd31d4a439",
+      "bytes": 2321,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/LeggedAutomaton.png",
+      "sha256": "43a46b494a984bb828df097b5f451b23482bd1198197584417a52199b79d4141",
+      "bytes": 1912,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Marine1.png",
+      "sha256": "e1bd911a14311d510b84ead5d40b8c1ef069b45bbb439d51c25bef19f83d20ad",
+      "bytes": 1057,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Marine2.png",
+      "sha256": "2779e9625149687e6e2afe2f87a0779f40404f1161a8066c2ae6e45ee7f3ccdd",
+      "bytes": 1041,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/medical-officer.png",
+      "sha256": "59996e370c6f0e68aff3ed51daf0a7a901d0e7fdaa65bfd7d926f0badb056403",
+      "bytes": 1086,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/medicF.png",
+      "sha256": "322651621897fd42a1dc3583cd6d353fd01b0e542f45249c754853e76181d4fa",
+      "bytes": 1036,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/medicM.png",
+      "sha256": "ae9b9c888ed5d9a2db0082535f01e05f849d282d6f6cb3ef6681147be177e99a",
+      "bytes": 1035,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/memorychip.png",
+      "sha256": "efde86e196c35e2ac393e6cdd0bc5b7b074499833de7164e5e3a48bc32b64077",
+      "bytes": 43501,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Meteor-Event.png",
+      "sha256": "742b905f3be9365cdb7fd1be7703b0704f84a503d0256682940ae2e09c97fbb5",
+      "bytes": 37606,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/MeteorField.png",
+      "sha256": "7fee263fcc1139b748bcf18041909b7e6bb9b23348b517b3b688a84685b72c30",
+      "bytes": 63945,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/minterals.png",
+      "sha256": "89c6c230ce1506a320dda33966e7bd0152184763375833f63c44240f364bea00",
+      "bytes": 8374,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/nanotech.png",
+      "sha256": "a268b1fc746545dd90c0dd7fc922ac4e49a99698d5be466e4cb9ecb125e80e1a",
+      "bytes": 1067,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/nanotech2.png",
+      "sha256": "aa8bb475ab6d9c2d4c4d50007d2083832b120aac6d5834d7a4774a93e8884fb3",
+      "bytes": 1072,
+      "sources": [
+        "suit"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/officer.png",
+      "sha256": "80eb85d325d24a0e675dad60634cd3b65eeb47a8709222699b2d3c23c91e88de",
+      "bytes": 1129,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/OpeningScene.png",
+      "sha256": "9cd3b27c5e5873daf9cc36f5ee000c79a718b7545d60153746791aa1edcee026",
+      "bytes": 146933,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/outdoor.png",
+      "sha256": "f3ccfd87597db7985a648f913fb9e518382517c60db580c7f0277fed450e18f6",
+      "bytes": 19151,
+      "sources": [
+        "land",
+        "sky",
+        "ships",
+        "expansion"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/OverArt.png",
+      "sha256": "9fcf2d254cfb60bc8bfb5c2ee421ea1d4028dfa0212a4c997ff45853b3ba0629",
+      "bytes": 272,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/planet-1-backdrop.png",
+      "sha256": "fd3eb8988b5e3d383d3acd66130f78764a9c5494bf57f57c7573859dafd1fb9d",
+      "bytes": 15451,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/PLANET-1-landing.png",
+      "sha256": "1f1372a6112326cc7293837349fab1f883ccef50270c22b0566181e32a3ae3bc",
+      "bytes": 154197,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/planet-1-Spaceship-leave.png",
+      "sha256": "918a0b719e910b83ef328f9afab67ec7693dd1c74bfe555edfb3d230d6663fd1",
+      "bytes": 11455,
+      "sources": [
+        "land",
+        "sky",
+        "ships",
+        "expansion"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/planet-1.png",
+      "sha256": "f4371630d6376bc19a3b58e9ff6ab6fcf35a52c9c02344a6f65ca9b148188259",
+      "bytes": 19752,
+      "sources": [
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/plants_0.png",
+      "sha256": "b9a88affac290d066b71550736e4d84100b4e9135136730cc4fa85ea4132ae88",
+      "bytes": 662745,
+      "sources": [
+        "plants"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/prob-discovery.png",
+      "sha256": "58303f2764d23f4e18a695075e194d5cfaf09d87a0e2ae75cc535794cce69ce7",
+      "bytes": 57235,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/probe-salvage.png",
+      "sha256": "e8472c35272bac9acb4ed5e4c9b14d5f639eaca897e24b646904436d979fdda3",
+      "bytes": 29740,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Protector.png",
+      "sha256": "66b93c2b349851f81a3f2935e5849695ccc61a242afbd3d5f08dc455abf53c5a",
+      "bytes": 1468,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/roguesentry.png",
+      "sha256": "328303577f00721d5ed9800a144c118e56e7a03ad6c194e8e7cc641fc8a6a04b",
+      "bytes": 34047,
+      "sources": [
+        "misc"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sand.png",
+      "sha256": "06dc95ce24c3916cee9c15b86f01074b33b355194d327627316d0955d7b6aa6b",
+      "bytes": 270,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/satelliterray.png",
+      "sha256": "41aab2e189fff7b4190c15a726f247ae1c0bdbc7508ebf78c763e7e2e8f220c2",
+      "bytes": 8612,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/scavenger-portrait.png",
+      "sha256": "a0a5178e5bf0f6570a523cf2b5ed242542ed58f027ae09e5638b778888a47a96",
+      "bytes": 26590,
+      "sources": [
+        "roach"
+      ],
+      "license": "CC-BY-SA-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Scavenger.png",
+      "sha256": "342f8fa6d59f5819d0e59cb1056e4fad0197ac8ca242105c7490feff872d4cf9",
+      "bytes": 1250,
+      "sources": [
+        "denzi"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/ScoutDrone.png",
+      "sha256": "0ca7d8964cfcd64e9e02c6fa913b4bda68b2f4b075ebce5b8456853e9e7d30b8",
+      "bytes": 915,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/securitydrone.png",
+      "sha256": "4d5286163bb1260372af95031c8be7a68aad28bbe0c441d82257c08096c42baa",
+      "bytes": 1131,
+      "sources": [
+        "bot"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sfx_step_grass_l.mp3",
+      "sha256": "9f3512fa41e7a95aa937080596d9a8c42a105c7a927bbe2ad1982acee1da7474",
+      "bytes": 6593,
+      "sources": [
+        "step"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/SiltTick.png",
+      "sha256": "91d9b6adf683a249d6b3818b1638252f54a2e9c2edd20ec3e5f3967d2b67a7bd",
+      "bytes": 643,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/smallpic_Camp.png",
+      "sha256": "024389c262df813a48f6a578a0f7d2c8ff61ccecefa9312ccc752a65402962f4",
+      "bytes": 1339,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/smallpic_Treasure.png",
+      "sha256": "bc3599e90a0568c1709e035d0ba6802b97df3f936131fe82d75984824b9c28d3",
+      "bytes": 1869,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_Bump.wav",
+      "sha256": "7a9127cbb5a02b41312190b4f5c180509660dbe88a0aa5a7c8fd1ef4ef00e995",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_Cast.wav",
+      "sha256": "44bd85d5e1bcb2c786987b7398849f8230f874acdf5917a64b94d507ea4a0964",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_CharDeath.wav",
+      "sha256": "3fbfbd6f1ef60a3c1f8b64e6f14152f25e7f44ea04e65cc1f1d057f7dd796816",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_CharMove.wav",
+      "sha256": "a37abef0342d4ec7c53e9a54298917ed6ceb96eb852c2e3ee38ba8552655247d",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_Death.wav",
+      "sha256": "51e38c31b21bc57dd1af0ab7846218c5030a2591f9a4678efeb8937983e1d27d",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_Hit.wav",
+      "sha256": "2bec562e2ab25cbd6830c41bfb1636dc3fb7ef652d91e9c20577707d5d3b9452",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_Miss.wav",
+      "sha256": "069799b64db168e7de08f731d9923d0e9234225a75045b93694fb19930c6b41f",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sound_Step.wav",
+      "sha256": "069799b64db168e7de08f731d9923d0e9234225a75045b93694fb19930c6b41f",
+      "bytes": 8864,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/spacebackground-scaled.png",
+      "sha256": "06c5bbd1298994c149f33c1102688c36beb83b77f2d637a1a3b447422766550b",
+      "bytes": 211730,
+      "sources": [
+        "ships",
+        "expansion",
+        "planet",
+        "sky"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/steam hisses - Marker #1.wav",
+      "sha256": "1dd3462e1320c9a620c35328fee71d4ca30a5284dd9948b24da0faecb476817c",
+      "bytes": 325956,
+      "sources": [
+        "steam"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/sun.png",
+      "sha256": "9cc317efcecc29a0552fee9553ec0f1c734c902abd26759fecdb9a4e113cfca9",
+      "bytes": 182469,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/supply-officer.png",
+      "sha256": "204f6fae6e49027c6da9c615dc8725943025c64fbeb773dbd80d8bd2a01b99c1",
+      "bytes": 1574,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/take_off.png",
+      "sha256": "8c193cd94b89243f6c5903b6dda0711940bdab4135c9020e5536d4a3ec21dc91",
+      "bytes": 56964,
+      "sources": [
+        "space"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/testcombat.png",
+      "sha256": "a83dd7e17b75b701b21382f5c6b7ea6ca47ba4f2640ad12bfb43141fd89a7410",
+      "bytes": 9071,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_interface_cursor_pointer_2.png",
+      "sha256": "837fe7fa077d4d4c3ab75b150058796fe8f45b4be271322242b5a91eb920b785",
+      "bytes": 515,
+      "sources": [
+        "ships",
+        "expansion"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_alien_4f.png",
+      "sha256": "4eae04dfefe28dadd5ff6f294b0f3bbf0ef9539ebb2265ddbf41505482199f01",
+      "bytes": 1090,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_alien_4m.png",
+      "sha256": "ce9ce3910c0385a544c65e6e7e32ebe6d282f5894b21a8905e58a33365f88d2e",
+      "bytes": 1136,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_alien_5f.png",
+      "sha256": "31825a8371581f44fc720d51665b9f3f4c810e5576d580f37a670662899e907f",
+      "bytes": 1078,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_alien_5m.png",
+      "sha256": "739e73a4de0107ae08a277a6d0f4003e901059ab6407953b1f793846f6b09094",
+      "bytes": 1145,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_chalpain_1f.png",
+      "sha256": "7d2e650b3391fbe02dc07465522616ff3d2c66c704c3a4694bbd62531ac792cf",
+      "bytes": 938,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_chalpain_1m.png",
+      "sha256": "cbe4618759e603da3a991c644e50abc4160478891be53b847ca00bba17c49750",
+      "bytes": 980,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_cyborg_1f.png",
+      "sha256": "e7496ca54fdb4cf6662be1e31c12816caa09244723b893e74a55091a71f9aabf",
+      "bytes": 1086,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_cyborg_1m.png",
+      "sha256": "bd183be6174e4824be8942e23d9b99df4c4c33eabdd6da0eb88ef0eb7e5b910e",
+      "bytes": 1151,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_marine_1f.png",
+      "sha256": "3f3bfe6f53ec5524408cd0fd00e8c73836cbd68ba37177987535652dc807f0ff",
+      "bytes": 1216,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_marine_1m.png",
+      "sha256": "394860f370ac646586864600b402d774be8a89e06fe0359522fc7b5a264fb7da",
+      "bytes": 1105,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_officer_2f.png",
+      "sha256": "b5254e0b070ba8cb3f2133f71015b4e8e23e846e2344148be25b6899f215725b",
+      "bytes": 1081,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_officer_2m.png",
+      "sha256": "f92669b523d0d6336efd09eddc484567e58c43e5d7386b4e24e235c5a6f3a4ef",
+      "bytes": 1105,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_pirate_2f.png",
+      "sha256": "7a304880463ad5442f0f7e41bdb8a09eb6788b3b931ccde0ac00c35307b8984f",
+      "bytes": 1031,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_pirate_2m.png",
+      "sha256": "fc067887557a8bcd962dc4bc0a178e6f0a8e13cc6d72d8ad3b7e0309f2f28631",
+      "bytes": 1285,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_scientist_3f.png",
+      "sha256": "a97b81a77e6637553ca0a762142ac83b3427bf3696785b488b03957e31a65760",
+      "bytes": 1174,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_scientist_3m.png",
+      "sha256": "105067e223f405aa24b6ed10fc0d193b5492c2a6e2cd90346124c2378e99d5f6",
+      "bytes": 1193,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_spy_1f.png",
+      "sha256": "040298ee400d01e426086cb28edf5dbeab61f3c2d40b284c6cfbccd19f50ef45",
+      "bytes": 1104,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/tg_portrait_spy_1m.png",
+      "sha256": "98c385007369dcdaebc0aad20c1be294505449ebef5fd836baf454341be5791d",
+      "bytes": 977,
+      "sources": [
+        "crew"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/through space.wav",
+      "sha256": "d6d70f11cb51ae14b9e969f40814da7dd4861686e9e18f5a422cb07d6d1f309d",
+      "bytes": 44878302,
+      "sources": [
+        "spaceSong"
+      ],
+      "license": "CC-BY-SA-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Thrust Sequence.mp3",
+      "sha256": "402bc79218db2b81e38f0b54d56a9270d6010289b471916a34154a837eaa390e",
+      "bytes": 5530335,
+      "sources": [
+        "thrust"
+      ],
+      "license": "CC-BY-3.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/thwack-05.mp3",
+      "sha256": "311a87936edd5299ebac30ecb71141ce9a22ebf28a247f40a7067d620c683899",
+      "bytes": 4640,
+      "sources": [
+        "smack"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/title.png",
+      "sha256": "329bd8c16c980647a5bc54c7cd6fdb7b3ac3caefa969f6a6a2bf090f3341d08a",
+      "bytes": 349231,
+      "sources": [
+        "space",
+        "fonts"
+      ],
+      "license": "CC-BY-3.0 AND CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/trees.png",
+      "sha256": "c5716d930e552a413baa4b40c5885a79ea2851f74ea622d38452312678914825",
+      "bytes": 1947,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/trekscan.wav",
+      "sha256": "716307dba14a1b7b10eba20ecafd9ed80e184ac9b90630be4ab6a06e9bbecd74",
+      "bytes": 160362,
+      "sources": [
+        "scan"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_Cave-Door.png",
+      "sha256": "1e8ec28cda6ebb51586094f8ce02fda235187dfb83eb201cbde3c729e2142ec8",
+      "bytes": 19855,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_cave-wall-indoor.png",
+      "sha256": "d8152e27128e526f7913a6c79c29763ad27ef86b9c86f0ebe1c913bd48a1df60",
+      "bytes": 35889,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_Cave_Wall_Front-Final.png",
+      "sha256": "b3eb3bee704aad41621e79d8272f3bf253a00dcd56dea4419b46a0b2b41038f0",
+      "bytes": 32475,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_Cave_Wall_Front-Final2.png",
+      "sha256": "8b914b6d38165c2841f276c7e21cb677d97d1c50bc1af9d709b6d631b6a5220a",
+      "bytes": 32303,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_dark-crate.png",
+      "sha256": "05cc89da19e99b041ea3481edf84b0eff736216faa6aac4fe5b66ac545bae720",
+      "bytes": 27719,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_dark-spaceship.png",
+      "sha256": "b20b761a171b2e334223836e74ee0da9f65de061379fa65bdeeef82deae297f0",
+      "bytes": 35008,
+      "sources": [
+        "land",
+        "sky",
+        "ships",
+        "expansion"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_egg.png",
+      "sha256": "95b86fd7308afd3dff39b554f71aa8649bbcad6340674ae39d8eea2d8ca46942",
+      "bytes": 35475,
+      "sources": [
+        "food",
+        "town",
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_minterals.png",
+      "sha256": "8cbfa1ea53f9adfaee77fb7fe3b9343f77d840a199777de95bff21a0fa90a0cf",
+      "bytes": 18170,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_planet-1-Spaceship-leave.png",
+      "sha256": "0d064c5ea0e01df7edca20741d8c3641b4b4f829fee774e6bead87b5656b69e7",
+      "bytes": 37006,
+      "sources": [
+        "land",
+        "sky",
+        "ships",
+        "expansion"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_satelliterray.png",
+      "sha256": "c0d101a5e3bab475e6c1bea080288166f647abd985a203d83fc98db94ff58f9b",
+      "bytes": 35682,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_texture2.png",
+      "sha256": "6e20cfa9a69493fb7965f755e83a2bc0af7889c44bcd91b9fd6683488e3c7b97",
+      "bytes": 43191,
+      "sources": [
+        "land",
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_tg_world_floor_sand_b.png",
+      "sha256": "b4f685cd983283d4d30eb6fbb794c91d54cf1f17af4e8adc619a06c4e8517812",
+      "bytes": 7633,
+      "sources": [
+        "land",
+        "caves"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_trees.png",
+      "sha256": "a5c6f093b8934b5008420e534b449433df5e32caf0c6857351c73f374bb2a1e1",
+      "bytes": 14013,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_Wall-Crate.png",
+      "sha256": "46d275978a46b82dac3c41b8f26941ad01b5d66a4a7ce6bc8d52a6e0e429380d",
+      "bytes": 29816,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/wa_x2walls-outside.png",
+      "sha256": "b43979f91196004b3fcb0358675f3fe0e34362b6ff16b7707cff37fdeb1ab5f1",
+      "bytes": 30496,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Wall-Crate.png",
+      "sha256": "05ea61d092aac83531dca96e1645d7513bb46216a4ab6b7bf649c77a951b16eb",
+      "bytes": 7938,
+      "sources": [
+        "caves",
+        "land",
+        "rts",
+        "town"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Warden.png",
+      "sha256": "c9a78f8526c4feabb0199e0e522824c0932c2b51e523b0d6a847fe0d20134132",
+      "bytes": 606,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/Wayfarer.png",
+      "sha256": "6d0156e965fa3fa661e8918479fb2369b1f11f5818143c6f4de5cf2dc33b91e5",
+      "bytes": 2225,
+      "sources": [
+        "starter"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/x2-backdrop.png",
+      "sha256": "df2d62a538b4582b4a76a9ea2650e8a6e46a9ea4d4cbf0af3a9e721474494673",
+      "bytes": 58517,
+      "sources": [
+        "land",
+        "sky"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    },
+    {
+      "path": "Resources/x2walls-outside.png",
+      "sha256": "3da7a2b202d7ca0befd79e7b7101bf33026fc384d1f97c474f19fba0e750279c",
+      "bytes": 5236,
+      "sources": [
+        "caves",
+        "land"
+      ],
+      "license": "CC0-1.0",
+      "status": "documented"
+    }
+  ]
+}

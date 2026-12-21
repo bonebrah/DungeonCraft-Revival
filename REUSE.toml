@@ -471,7 +471,7 @@ path = [
   "CMakeLists.txt",
   "README.md",
   "cmake/*.cmake",
-  "demos/HollowCrypt/Notices/NOTICE-DENZI.txt",
+  "docs/foss/NOTICE-DENZI.txt",
   "docs/foss/EDITOR_NOTICES.md",
   "scripts/build-foss.ps1",
   "tests/foss/crash_probe.cmake",
@@ -598,20 +598,381 @@ precedence = "aggregate"
 SPDX-License-Identifier = "GPL-2.0-or-later"
 SPDX-FileCopyrightText = "2026 Dungeon Craft continuation contributors"
 
+# Galactic Expedition. The adventure and its illustrations have separate terms.
 [[annotations]]
-path = "docs/screenshots/*.png"
-precedence = "override"
-SPDX-License-Identifier = "CC-BY-SA-3.0"
-SPDX-FileCopyrightText = ["DENZI", "2026 Dungeon Craft continuation contributors"]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Attribution.md",
+  "demos/GalacticExpedition/Adventure.dsn/NOTICE-Assets.txt",
+  "demos/GalacticExpedition/Adventure.dsn/ReadMe.txt"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+SPDX-FileCopyrightText = "2026 Dungeon Craft continuation contributors"
 
 [[annotations]]
-path = "demos/HollowCrypt/expanded/config.txt"
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Data/config.txt",
+  "demos/GalacticExpedition/Adventure.dsn/Data/AI_Script.BLK"
+]
 precedence = "aggregate"
 SPDX-License-Identifier = "CC0-1.0"
 SPDX-FileCopyrightText = "2026 Dungeon Craft continuation contributors"
 
 [[annotations]]
-path = "demos/HollowCrypt/branding/*.png"
-precedence = "override"
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Data/Level*.lvl",
+  "demos/GalacticExpedition/Adventure.dsn/Data/game.dat"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "LicenseRef-Galactic-Expedition"
+SPDX-FileCopyrightText = "Bonedude Games Studios"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Data/ability.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/baseclass.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/classes.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/items.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/monsters.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/races.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/specialAbilities.dat",
+  "demos/GalacticExpedition/Adventure.dsn/Data/spells.dat"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "GPL-2.0-only"
+SPDX-FileCopyrightText = ["manikus", "Bonedude Games Studios"]
+
+# The resource list follows the source and license entries in NOTICE-Assets.txt.
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/sfx_step_grass_l.mp3"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-3.0"
+SPDX-FileCopyrightText = "Blender Foundation"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/Thrust Sequence.mp3"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-3.0"
+SPDX-FileCopyrightText = "Matthew Pablo"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/explosion1.mp3"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-3.0"
+SPDX-FileCopyrightText = "Retimer, WrathGames Studio"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AdvancedNavModule.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AlienTech1.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AlienTech2-frame2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AlienTech2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/animatedcamp.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Asteroid-Surface.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Camp-Image.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/derelict-ship.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/memorychip.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Meteor-Event.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/MeteorField.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/OpeningScene.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/prob-discovery.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/probe-salvage.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sun.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/take_off.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-3.0"
+SPDX-FileCopyrightText = "Viktor Hahn (Unnamed), with space ship models by greyoxide, Michael Davies and Viktor Hahn"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/ancientprotector.png"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-3.0"
+SPDX-FileCopyrightText = "piacenti"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Credits.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/title.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-3.0 AND CC0-1.0"
+SPDX-FileCopyrightText = ["Kenney", "Viktor Hahn (Unnamed), with space ship models by greyoxide, Michael Davies and Viktor Hahn"]
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/Devlin Bataric - RPG Title Screen Music Pack - 09 Space of Unknown Andromeda.mp3"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-4.0"
+SPDX-FileCopyrightText = "Devlin Bataric, Music Weeklies"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/scavenger-portrait.png"
+precedence = "aggregate"
 SPDX-License-Identifier = "CC-BY-SA-3.0"
-SPDX-FileCopyrightText = ["DENZI", "2026 Dungeon Craft continuation contributors", "2026 Dungeon Craft Revival contributors"]
+SPDX-FileCopyrightText = "Danimal and Atmostatic"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/through space.wav"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+SPDX-FileCopyrightText = "maxstack"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/biostalker.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_acidimpact.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_bash.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_bubble.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_cut.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_exclaim.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_fireimpact.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_firespark.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_iceimpact.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_icespark.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_lightning.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_pierce.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_poison.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_slash.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_slash2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_smoke.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_sparkle.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_swing.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_voidimpact.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_voidspark.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Scavenger.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "DENZI"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Binder.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/border_Horizontal.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/border_Vertical.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/border_Viewport.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/BrassKite.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/combat_Dungeon.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/combat_Wilderness.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cursor_Arrows.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cursor_Combat.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cursor_CombatDeath.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cursor_CombatDying.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cursor_CombatPetrified.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/DefCPI.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/GalleryBanner.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/GalleryDoor.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/GalleryFloor.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/GalleryStone.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/icon_DefaultMonster.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/intro.mp3",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Keeper.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/OverArt.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/SiltTick.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/smallpic_Camp.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/smallpic_Treasure.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_Bump.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_Cast.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_CharDeath.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_CharMove.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_Death.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_Hit.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_Miss.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sound_Step.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Warden.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Wayfarer.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Dungeon Craft continuation contributors"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Automaton.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_acidball_8dir.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_bullet_8dir.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_voidball_8dir.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/fx_tg_zap_8dir.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/LeggedAutomaton.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Protector.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/ScoutDrone.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/securitydrone.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Foozle"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/thwack-05.mp3"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Jordan Irwin (AntumDeluge)"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AreaViewArt-space.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AreaViewArt-test.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AreaViewArt.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AreaViewZoneArt-2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/AreaViewZoneArt.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_interface_cursor_pointer_2.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Kenney"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cave-1-backdrop.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Cave-Door.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/cave-wall-indoor.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Cave_Wall_Front-Final.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Cave_Wall_Front-Final2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/combat_indoors.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/dark-crate.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/dark-spaceship.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/egg.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/egg2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/minterals.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/outdoor.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/planet-1-Spaceship-leave.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/sand.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/satelliterray.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/spacebackground-scaled.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/testcombat.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/trees.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_Cave-Door.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_cave-wall-indoor.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_Cave_Wall_Front-Final.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_Cave_Wall_Front-Final2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_dark-crate.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_dark-spaceship.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_egg.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_minterals.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_planet-1-Spaceship-leave.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_satelliterray.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_texture2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_tg_world_floor_sand_b.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_trees.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_Wall-Crate.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/wa_x2walls-outside.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Wall-Crate.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/x2walls-outside.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = ["Kenney", "Screaming Brain Studios"]
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/medical-officer.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/officer.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/supply-officer.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_alien_4f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_alien_4m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_alien_5f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_alien_5m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_chalpain_1f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_chalpain_1m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_cyborg_1f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_cyborg_1m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_marine_1f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_marine_1m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_officer_2f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_officer_2m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_pirate_2f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_pirate_2m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_scientist_3f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_scientist_3m.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_spy_1f.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/tg_portrait_spy_1m.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Loregret"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/HeavyHelmt1.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Infiltrator.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Marine1.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/Marine2.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/medicF.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/medicM.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/nanotech.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/nanotech2.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Master484"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/gastrap.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/grassy-planet.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/green-backdrop.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/iconBackground.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/planet-1-backdrop.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/PLANET-1-landing.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/planet-1.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/x2-backdrop.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Screaming Brain Studios"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/barren_planet_loop.mp3"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Tsorthan Grove"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/android_assault.wav"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "Umplix"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/death2.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/steam hisses - Marker #1.wav",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/trekscan.wav"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "bart"
+
+[[annotations]]
+path = "demos/GalacticExpedition/Adventure.dsn/Resources/roguesentry.png"
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "practicing01"
+
+[[annotations]]
+path = [
+  "demos/GalacticExpedition/Adventure.dsn/Resources/crate.png",
+  "demos/GalacticExpedition/Adventure.dsn/Resources/plants_0.png"
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "rubberduck"
+
+# Captures of the editor, cave passage and space combat with CC0 artwork.
+[[annotations]]
+path = "docs/screenshots/editor.png"
+precedence = "aggregate"
+SPDX-License-Identifier = "LicenseRef-Galactic-Expedition AND CC0-1.0"
+SPDX-FileCopyrightText = ["2026 Dungeon Craft continuation contributors", "Bonedude Games Studios", "DENZI", "Kenney", "Screaming Brain Studios"]
+
+[[annotations]]
+path = "docs/screenshots/exploration.png"
+precedence = "aggregate"
+SPDX-License-Identifier = "LicenseRef-Galactic-Expedition AND CC0-1.0"
+SPDX-FileCopyrightText = ["2026 Dungeon Craft continuation contributors", "Bonedude Games Studios", "Kenney", "Screaming Brain Studios"]
+
+[[annotations]]
+path = "docs/screenshots/combat.png"
+precedence = "aggregate"
+SPDX-License-Identifier = "LicenseRef-Galactic-Expedition AND CC0-1.0"
+SPDX-FileCopyrightText = ["2026 Dungeon Craft continuation contributors", "Bonedude Games Studios", "Master484", "Kenney", "Screaming Brain Studios"]

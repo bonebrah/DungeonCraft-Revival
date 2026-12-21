@@ -1391,7 +1391,12 @@ void COMBAT_DATA::ListCombatants(COMBAT_SUMMARY *pCombatSummary,
   BOOL activeNonFriendly;
   COMBAT_SUMMARY_COMBATANT CSC;
   COMBAT_SUMMARY_COMBATANT *pCSC;
+  // Growing the array later would copy populated shield lists, which the
+  // summary assignment operator rejects. Reserve the active row and exactly
+  // the opponents/allies admitted by the target filter below.
   pCombatSummary->m_combatants.SetSize(0);
+  const int rows = pTarget == NULL ? NumCombatants() : (pTarget == pActiveCombatant ? 1 : 2);
+  pCombatSummary->m_combatants.SetSize(rows);
   if (pCombatSummary->m_thinkCount == 2)
   {
     ASSERT(TRUE);
@@ -1464,7 +1469,7 @@ void COMBAT_DATA::ListCombatants(COMBAT_SUMMARY *pCombatSummary,
     CSC.friendly = pCombatant->GetIsFriendly() ^ activeNonFriendly;
     if (pCombatant == pActiveCombatant) k = 0;
     else k = j++;
-    pCombatSummary->m_combatants.SetAtGrow(k, CSC);
+    pCombatSummary->m_combatants.SetAt(k, CSC);
     pCSC = pCombatSummary->GetCombatant(k);
     pCombatant->ListShields(pCSC);
     pCSC->x = pCombatant->x;

@@ -1,0 +1,14 @@
+Galactic Expedition — original adventure content
+
+Adventure by Bonedude Games Studios. The author has authorized inclusion
+of Galactic Expedition as the official demonstration adventure in Dungeon
+Craft Revival, including its editable project and playable distribution.
+
+This reference records that permission for the original story, maps and
+events and their appearance in the project screenshots. It does not grant
+a separate license for reuse of that content in other projects.
+
+The rules databases, third-party media and starter resources retain their
+individual terms. See demos/GalacticExpedition/Adventure.dsn/Attribution.md
+and NOTICE-Assets.txt for the credits and license references. The engine
+and editor have separate licenses.

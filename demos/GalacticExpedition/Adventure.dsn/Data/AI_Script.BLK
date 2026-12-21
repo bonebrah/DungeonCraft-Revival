@@ -1,0 +1,21 @@
+\ Tideglass combat policy, CC0-1.0, Dungeon Craft continuation contributors.
+\ A nonzero filter result discards the candidate. Distances are squared.
+: InvalidMark He C:Friendly He C:State C:S:ContinueGuarding > OR ; 1 SP+-
+: OutOfReach He C:Distance Me W:Range > ; 1 SP+-
+: SpellCasterFilter InvalidMark OutOfReach OR ; 1 SP+-
+: SpellLikeAbilityFilter InvalidMark OutOfReach OR ; 1 SP+-
+: AdvanceFilter InvalidMark ; 1 SP+-
+: MeleeWeaponFilter InvalidMark He C:Distance 8 > OR ; 1 SP+-
+: JudoFilter InvalidMark He C:Distance 8 > OR ; 1 SP+-
+: RangedWeaponFilter InvalidMark OutOfReach OR ; 1 SP+-
+\ Prefer an attack to walking. When choices tie, approach the closest foe.
+: TideScore
+  A:Type DUP A:T:MeleeWeapon = IF DROP 60 EXIT THEN
+  DUP A:T:SpellCaster = IF DROP 55 EXIT THEN
+  DUP A:T:SpellLikeAbility = IF DROP 50 EXIT THEN
+  DUP A:T:RangedWeapon = IF DROP 45 EXIT THEN
+  DUP A:T:Judo = IF DROP 40 EXIT THEN
+  A:T:Advance = IF 30 EXIT THEN 0 ; 1 SP+-
+: THINK
+  A TideScore B TideScore - DUP IF EXIT THEN DROP
+  He B C:Distance A C:Distance - ; 1 SP+-
