@@ -39,7 +39,8 @@ def refresh_games(files, kit):
             files[dst + "Source-Files.json"] = pretty({
                 n[len(dst):]: sha(files[n]) for n in sorted(files)
                 if n.startswith(dst) and n != dst + "Source-Files.json"})
-    files[demo + "Notices/NOTICE-Art-Manifest.txt"] = kit["Games/Classic/NOTICE-Art-Manifest.txt"]
+    for notice in ("NOTICE-Art-Manifest.txt", "ReadMe.txt"):
+        files[demo + "Notices/" + notice] = kit["Games/Classic/" + notice]
     index = demo + "Art/AssetManifest.json"
     ledger = json.loads(files[index])
     for image in ("Resources/Title.png", "Resources/Credits.png"):

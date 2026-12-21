@@ -54,4 +54,4 @@ After an offline build from the selected corresponding-source inputs, inspect th
 python -B scripts/license-audit/verify_sdl_build.py C:\DC\Build\sdl-runtime C:\DC\Tools C:\DC\SourcePackage\Dependency-Source\SDL3-3.4.22-Windows-source.tar.gz C:\DC\Results\sdl.json C:\DC\Results\sdl-traces.zip
 ```
 
-The automated host tests and the maintainer's separately reported manual Sandbox acceptance are documented in the release notes. [Release notes](RELEASE-NOTES.md#dungeon-craft-100)
+The automated host tests and the maintainer's separately reported manual Sandbox acceptance are documented in the release notes. [Release notes](RELEASE-NOTES-v1.0.0.md)
