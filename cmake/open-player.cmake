@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # The Win32 user interface uses the same logical game loop as the native reference.
 enable_language(RC)
-set(player_revision "f6c0583d185c89af2af0b209f1a42cc057859372+local.c41da138f7eae4661e5087ab9d5182141f8e7bc79d891883279ca5d18f59e7ce")
+set(player_revision "edb79bf1420a66c3ff94444f0ba0bc170bf4bfdb+local.00c786661171961b074dd8e5212145f5d518641f85401f784754cc316f0a14e9")
 file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/dc-engine-source.txt" CONTENT "@player_revision@")
 set_property(SOURCE src/UAFWin/Dungeon.rc APPEND PROPERTY OBJECT_DEPENDS
   "${CMAKE_CURRENT_BINARY_DIR}/dc-engine-source.txt")
@@ -106,7 +106,7 @@ if(BUILD_TESTING)
   add_executable(dc-interface-frames tests/foss/interface_frames.cpp)
   target_link_libraries(dc-interface-frames PRIVATE dc-engine-model)
   add_test(NAME interface-frame-geometry COMMAND dc-interface-frames
-    "${CMAKE_SOURCE_DIR}/demos/HollowCrypt/Adventure.dsn/Resources")
+    "${CMAKE_SOURCE_DIR}/demos/GalacticExpedition/Adventure.dsn/Resources")
   add_executable(dc-gpdl-literals tests/foss/gpdl_literals.cpp)
   target_link_libraries(dc-gpdl-literals PRIVATE dc-engine-model)
   add_test(NAME gpdl-engine-literals COMMAND dc-gpdl-literals)

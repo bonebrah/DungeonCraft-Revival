@@ -2,29 +2,29 @@
 
 **Dungeon Craft Revival (DCR)** is an independently maintained continuation of the original open-source [Dungeon Craft](https://uaf.sourceforge.net/) project. Use the Windows editor to paint a map, preview it from the party’s square, add dialogue and tactical encounters, and export a standalone first-person dungeon RPG.
 
-![Dungeon Craft Revival Editor showing The Chapel, its map, wall slots and first-person preview](docs/screenshots/editor.png)
+![Dungeon Craft Revival Editor showing Galactic Expedition’s space map and cell details](docs/screenshots/editor.png)
 
 ## Get the editor or play the demo
 
-**[Download Dungeon Craft Revival v1.0.1 for Windows](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Portable.zip)**
+**[Download Dungeon Craft Revival v1.0.2 for Windows](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-Portable.zip)**
 
-The portable editor kit includes the starter template, editable *Hollow Crypt* adventure and both standalone games. To play without the editor, choose [Player.zip for Classic and Expanded](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Player.zip).
+**Galactic Expedition** is the official DCR demonstration adventure. The portable kit includes the editable game, its player and a separate starter for new designs. To play without the editor, [download the standalone game](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-Player.zip).
 
-[All v1.0.1 downloads](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.1) · [Checksums](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-SHA256SUMS.txt) · [Complete corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Corresponding-Source.zip)
+[All v1.0.2 downloads](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.2) · [Checksums](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-SHA256SUMS.txt) · [Complete corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-Corresponding-Source.zip)
 
 1. In Windows File Explorer, right-click the ZIP, select **Extract All…**, then open the extracted folder. Choose a location where Windows allows you to save changes.
-2. In the portable editor kit, double-click **Open Editor.cmd** to open the editable *Hollow Crypt* design. Choose **File → New** to create your own adventure from the starter.
-3. Double-click **Play Hollow Crypt Classic.cmd** or **Play Hollow Crypt Expanded.cmd** to play. Press Enter at the title screen, then choose **Load Game**, slot **A**, for the supplied party. Use a different slot for your progress.
+2. In the portable editor kit, double-click **Open Editor.cmd** to open the editable *Galactic Expedition* design. Choose **File → New** to create your own adventure from the starter.
+3. In either kit, double-click **Play Galactic Expedition.cmd**. Press Enter at the title, create your crew, add them to the party and begin the adventure.
 
-Keep the launchers, `README.txt` and the supporting folders together. If a launcher reports a missing file, extract the entire archive again. The Player package contains only the two game launchers and their supporting files.
+Keep the launchers, `README.txt` and supporting folders together. The portable kit launches the same design you edit, so make a backup before changing it.
 
 ## Explore and author
 
-The Classic and Expanded editions use the same adventure with different exploration layouts. Integer display scaling keeps pixel artwork crisp. The player's **Display** menu offers automatic fit, smoothing and borderless fullscreen. **Alt+Enter** switches display mode.
+Integer display scaling keeps pixel artwork crisp. The player’s **Display** menu offers automatic fit, smoothing and borderless fullscreen. **Alt+Enter** switches display mode.
 
-| Explore the chapel | Fight a tactical encounter |
+| Explore a planetary cave | Fight a tactical encounter |
 | --- | --- |
-| ![Expanded first-person view of the stone chapel, party roster and exploration controls](docs/screenshots/exploration.png) | ![Classic tactical battle with the four adventurers facing skeletons](docs/screenshots/combat.png) |
+| ![First-person cave view and crew roster in Galactic Expedition](docs/screenshots/exploration.png) | ![Four crew members in a tactical space encounter](docs/screenshots/combat.png) |
 
 The editor supports linked events and dialogue, monster, item and spell databases, zone editing, artwork and audio, animated spell effects and a perspective wall atlas generator. Whole-game validation checks a design before standalone export. [Make your first adventure](docs/AUTHORING.md) · [Screenshot credits](docs/SCREENSHOTS.md)
 
@@ -36,7 +36,7 @@ The editor supports linked events and dialogue, monster, item and spell database
 
 ## Release and development
 
-DCR **1.0.1** updates the application names, executable filenames, demo credits and packaging. The design and save formats are unchanged. The **5.29** compatibility value refers to the existing data format. [Release notes](docs/RELEASE-NOTES.md)
+DCR **1.0.2** corrects combat frames, map graphics and music transitions. The design and save formats retain the **5.29** compatibility value. [Release notes](docs/RELEASE-NOTES.md)
 
 Validate your design in the editor, then export to a new folder. Test the exported game independently and keep its notices with it. [Report an issue](https://github.com/bonebrah/DungeonCraft-Revival/issues) with the package name, Windows version and steps to reproduce the problem.
 
@@ -46,7 +46,7 @@ Validate your design in the editor, then export to a new folder. Test the export
 | --- | --- |
 | Build the editor, player and SDL runtime | [Build instructions and binary hashes](docs/BUILD.md) |
 | Understand what an exported game contains | [Commercial distribution guidance](docs/DISTRIBUTION.md) |
-| Review dependencies, verification and attribution | [Licensing audit and reproducible checks](docs/LICENSING-AUDIT.md) · [DCR software bills of materials](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-SBOMs.zip) |
+| Review dependencies, verification and attribution | [Licensing audit and reproducible checks](docs/LICENSING-AUDIT.md) · [DCR software bills of materials](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-SBOMs.zip) |
 | Report a bug or submit a change | [Contributor guide](CONTRIBUTING.md) |
 
 ## Project and credits
@@ -55,4 +55,4 @@ The original Dungeon Craft project was first known as Unlimited Adventures Forev
 
 DCR contributors maintain this fork independently, including its native Windows editor, SDL3 player and packaging. The fork makes no claim of upstream endorsement.
 
-Dungeon Craft Revival is generally licensed under GPL version 2 or later. The component notices identify other grants and exceptions. The demonstration uses DENZI artwork under CC0 1.0 and CC BY-SA 3.0. [GPL](LICENSE) · [Editor notices](docs/foss/EDITOR_NOTICES.md) · [Player notices](docs/foss/OPEN_PLAYER_NOTICES.md) · [Additional licenses](docs/license-audit/notices) · [DENZI credits](demos/HollowCrypt/Notices/NOTICE-DENZI.txt)
+Dungeon Craft Revival is generally licensed under GPL version 2 or later. The component notices identify other grants and exceptions. The adventure, its databases and its media have separate terms. [GPL](LICENSE) · [Editor notices](docs/foss/EDITOR_NOTICES.md) · [Player notices](docs/foss/OPEN_PLAYER_NOTICES.md) · [Additional licenses](docs/license-audit/notices) · [Galactic Expedition credits](demos/GalacticExpedition/Adventure.dsn/Attribution.md)

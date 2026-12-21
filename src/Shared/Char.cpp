@@ -4113,7 +4113,6 @@ int CHARACTER::DetermineHitDiceBonus(const BASECLASS_ID& baseclassID)
 /*
    int bonus = determineHitDiceBonus(GetAdjCon(), isFighter(GetAdjClass()));
 */
-  int prime = 0;
   int result = 0;
   int i, n;
   CLASS_ID AdjClassID;
@@ -4130,15 +4129,15 @@ int CHARACTER::DetermineHitDiceBonus(const BASECLASS_ID& baseclassID)
     pHitDiceLevelBonus = pClass->PeekHitDiceLevelBonus(i);
     if (pHitDiceLevelBonus->baseclassID != baseclassID) continue;
     ability = pHitDiceLevelBonus->ability;
+    int prime;
     if      (ability == Ability_Constitution) prime = GetAdjCon();
     else if (ability == Ability_Strength)     prime = GetAdjStr();
     else if (ability == Ability_Intelligence) prime = GetAdjInt();
     else if (ability == Ability_Wisdom)       prime = GetAdjWis();
     else if (ability == Ability_Dexterity)    prime = GetAdjDex();
     else if (ability == Ability_Charisma)     prime = GetAdjCha();
-    //pBaseclassStats = PeekBaseclassStats(pHitDiceLevelBonus->baseclassID);
-    //if (pBaseclassStats == NULL) continue;
-    //level = pBaseclassStats->currentLevel;
+    else continue; // An unknown ability must not inherit another rule's score.
+    if (prime < 1 || prime > HIGHEST_CHARACTER_PRIME) continue;
     result += pHitDiceLevelBonus->bonusValues[prime-1];
     
     
@@ -8762,6 +8761,7 @@ void CHARACTER::UpdateSpellAbilityForBaseclass(const BASECLASS_STATS *pBaseclass
   {
     effectiveBaseclassLevel = pBaseclassStats->previousLevel;
   };
+  if (effectiveBaseclassLevel < 1 || effectiveBaseclassLevel > HIGHEST_CHARACTER_LEVEL) return;
   if (     (pBaseclassStats->pBaseclassData == NULL)
        ||  (pBaseclassStats->pBaseclassData->BaseclassID() != pBaseclassStats->baseclassID))
   {
@@ -8802,6 +8802,7 @@ void CHARACTER::UpdateSpellAbilityForBaseclass(const BASECLASS_STATS *pBaseclass
     pMaxSpellsByPrime          = pCastingInfo->m_maxSpellsByPrime;
     pMaxSpellLevelsByPrime     = pCastingInfo->m_maxSpellLevelsByPrime;
     primeScore                 = GetAbilityScore(*pPrimeAbility);
+    if (primeScore < 1 || primeScore > HIGHEST_CHARACTER_PRIME) continue;
     bonusScore                 = GetAbilityScore(*pBonusAbility);
     pSpellLimits               = pCastingInfo->m_spellLimits[baseclassLevel-1];
     {
@@ -8846,7 +8847,7 @@ void CHARACTER::UpdateSpellAbilityForBaseclass(const BASECLASS_STATS *pBaseclass
         {
           int level, bonus;
           level = pBaseclass->m_bonusSpells[3* idx +2];
-          if (level > maxSpellLevel) continue;
+          if (level < 1 || level > maxSpellLevel) continue;
           if (level > pSchoolAbility->maxAbilitySpellLevel) continue;
           bonus = pBaseclass->m_bonusSpells[3* idx +1];
           pSchoolAbility->bonus[level-1] += bonus;

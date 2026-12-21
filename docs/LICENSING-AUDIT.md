@@ -1,8 +1,10 @@
 # Dungeon Craft Revival · Release licensing and verification
 
-## Dungeon Craft Revival v1.0.1
+## Dungeon Craft Revival v1.0.2
 
-[License records](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Licensing-Evidence.zip) include the release-specific review and grant records. The [CycloneDX inventories](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-SBOMs.zip) describe the runnable kits and reviewed dependency graph. [Corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Corresponding-Source.zip) includes the linked runtime source selection, dependency notices, editable game materials and packaging scripts. Keep the grants for the engine, libraries, template and demonstration distinct. [Distribution guidance](DISTRIBUTION.md)
+[License records](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-Licensing-Evidence.zip) include the release-specific review and grant records. The [CycloneDX inventories](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-SBOMs.zip) describe the runnable kits and reviewed dependency graph. [Corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.2/DungeonCraftRevival-1.0.2-Corresponding-Source.zip) includes the linked runtime source selection, dependency notices, editable game materials and packaging scripts. Keep the grants for the engine, libraries, template and demonstration distinct. [Distribution guidance](DISTRIBUTION.md)
+
+The [adventure credits](../demos/GalacticExpedition/Adventure.dsn/Attribution.md) and [file inventory](../demos/GalacticExpedition/Adventure.dsn/NOTICE-Assets.txt) document the 176 media files in Galactic Expedition. The database attribution accompanies the editable design and the standalone export. The separate starter supplies new projects.
 
 Follow the [maintainer commands](BUILD.md#maintainer-assembly-from-git) to compare both source archives with Git, verify binary and media digests, inspect nested inputs, check the linker records against the target-runtime selection and validate the inventories with CycloneDX CLI 0.33.1. Run `reuse lint` in the checkout for metadata coverage. These checks document distribution inputs and have limited scope. The independent scanner results below belong to the earlier release.
 

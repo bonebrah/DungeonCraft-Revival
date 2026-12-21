@@ -1198,7 +1198,7 @@ BEGIN
     LTEXT           "Starting save slot",IDC_STATIC,10,94,99,12
     COMBOBOX        IDC_GE_PARTY,117,91,152,83,CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
     CONTROL         "Include the saved character roster (.chr)",IDC_GE_CHARS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,117,113,253,12
-    LTEXT           "Includes Dungeon Craft Revival Player v1.0.1. Review the export manifest and file permissions before distributing the game.",IDC_STATIC,10,133,360,21
+    LTEXT           "Includes Dungeon Craft Revival Player v1.0.2. Review the export manifest and file permissions before distributing the game.",IDC_STATIC,10,133,360,21
     DEFPUSHBUTTON   "Export",IDOK,244,159,60,17
     PUSHBUTTON      "Cancel",IDCANCEL,310,159,60,17
 END

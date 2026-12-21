@@ -1,4 +1,4 @@
-# Dungeon Craft Revival Player v1.0.1 notices
+# Dungeon Craft Revival Player v1.0.2 notices
 
 Dungeon Craft Revival (DCR) is an independently maintained continuation of the original open-source Dungeon Craft project. This player uses the Dungeon Craft Revival Engine. Exported games retain their authors' titles.
 

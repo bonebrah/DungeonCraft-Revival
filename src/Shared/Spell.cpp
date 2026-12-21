@@ -7712,7 +7712,8 @@ PENDING_SPELL *PENDING_SPELL_LIST::Get(int index)
 //*****************************************************************************
 bool PENDING_SPELL_LIST::ProcessTimeSensitiveData(int roundInc, int currInitiative)
 {
-  bool castIt=false;
+  // A later spell that is still waiting must not hide an earlier activation.
+  bool anyActivated = false;
   //
   // what happens to pending spells when combat ends?
   //
@@ -7722,6 +7723,7 @@ bool PENDING_SPELL_LIST::ProcessTimeSensitiveData(int roundInc, int currInitiati
   POSITION pos=GetHeadPosition();
   while (pos != NULL)
   {
+    bool castIt = false;
     POSITION tmp=pos;
     GetNext(tmp);
     const PENDING_SPELL& data = PeekAtPos(pos);
@@ -7772,11 +7774,12 @@ bool PENDING_SPELL_LIST::ProcessTimeSensitiveData(int roundInc, int currInitiati
       };
       SpellActivate(data, false, NULL);
       RemoveAt(pos);
+      anyActivated = true;
     }   
 
     pos=tmp;
   } 
-  return castIt;
+  return anyActivated;
 }
 ///////////////////////////////////////////////////////////////////////
 //
