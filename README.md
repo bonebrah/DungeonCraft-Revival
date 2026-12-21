@@ -6,12 +6,11 @@
 
 ## Get the editor or play the demo
 
-**v1.0.1 is a source-only update.** Build it to use the Revival editor and player. For a ready-to-run Windows download, choose v1.0.0. Those packages retain the earlier Dungeon Craft name and executables.
+**[Download Dungeon Craft Revival v1.0.1 for Windows](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Portable.zip)**
 
-| Choose | Editor, starter and *The Hollow Crypt* | Just the two games |
-| --- | --- | --- |
-| [Build v1.0.1 locally](docs/BUILD.md) | `DungeonCraftRevival-Portable.zip` | `DungeonCraftRevival-Player.zip` |
-| [Download v1.0.0](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.0) | `DungeonCraft-FOSS-RC3-Portable.zip` | `DungeonCraft-FOSS-RC3-Player.zip` |
+The portable editor kit includes the starter template, editable *Hollow Crypt* adventure and both standalone games. To play without the editor, choose [Player.zip for Classic and Expanded](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Player.zip).
+
+[All v1.0.1 downloads](https://github.com/bonebrah/DungeonCraft-Revival/releases/tag/v1.0.1) · [Checksums](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-SHA256SUMS.txt) · [Complete corresponding source](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-Corresponding-Source.zip)
 
 1. In Windows File Explorer, right-click the ZIP, select **Extract All…**, then open the extracted folder. Choose a location where Windows allows you to save changes.
 2. In the portable editor kit, double-click **Open Editor.cmd** to open the editable *Hollow Crypt* design. Choose **File → New** to create your own adventure from the starter.
@@ -39,13 +38,15 @@ The editor supports linked events and dialogue, monster, item and spell database
 
 DCR **1.0.1** updates the application names, executable filenames, demo credits and packaging. The design and save formats are unchanged. The **5.29** compatibility value refers to the existing data format. [Release notes](docs/RELEASE-NOTES.md)
 
-The [v1.0.0 tag](https://github.com/bonebrah/DungeonCraft-Revival/tree/v1.0.0) uses the accepted RC3 native Win32 editor and SDL3 player, built for x86 Windows with LLVM-MinGW. It includes the corrected Expanded demo frame. [Checksums and known limitations](docs/RELEASE-NOTES.md#dungeon-craft-100)
+Validate your design in the editor, then export to a new folder. Test the exported game independently and keep its notices with it. [Report an issue](https://github.com/bonebrah/DungeonCraft-Revival/issues) with the package name, Windows version and steps to reproduce the problem.
+
+[Historical v1.0.0 release notes](docs/RELEASE-NOTES-v1.0.0.md) preserve the earlier filenames and test history.
 
 | For | Read |
 | --- | --- |
 | Build the editor, player and SDL runtime | [Build instructions and binary hashes](docs/BUILD.md) |
 | Understand what an exported game contains | [Commercial distribution guidance](docs/DISTRIBUTION.md) |
-| Review v1.0.0 dependencies, scanner findings and attribution | [Licensing audit and reproducible checks](docs/LICENSING-AUDIT.md) · [Reviewed component inventory](docs/sbom/RC3-reviewed.cdx.json) |
+| Review dependencies, verification and attribution | [Licensing audit and reproducible checks](docs/LICENSING-AUDIT.md) · [DCR software bills of materials](https://github.com/bonebrah/DungeonCraft-Revival/releases/download/v1.0.1/DungeonCraftRevival-1.0.1-SBOMs.zip) |
 | Report a bug or submit a change | [Contributor guide](CONTRIBUTING.md) |
 
 ## Project and credits

@@ -185,7 +185,7 @@ target_link_libraries(dc-editor-model PUBLIC dc-editor-png dc-player-graphics dc
   SDL3::SDL3-shared winmm user32 gdi32 ole32 oleaut32 uuid advapi32 shell32 shlwapi
   ws2_32 comctl32 comdlg32 gdiplus msimg32 version dbghelp bcrypt)
 add_executable(DungeonCraftEditorOpen WIN32 EXCLUDE_FROM_ALL src/UAFWinEd/UAFWinEd.rc src/foss/editor/EditorStamp.rc)
-file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/dc-editor-source.txt" CONTENT "f6c0583d185c89af2af0b209f1a42cc057859372+local.321f7c9ace047ce02cc542b2a789721d4ea64b5d0de6220fc6aa7a22f09cf507")
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/dc-editor-source.txt" CONTENT "f6c0583d185c89af2af0b209f1a42cc057859372+local.a6abf6d53b32036292369869b0a797609cb87e2c1f383e337c00a2af17da5f5f")
 set_property(SOURCE src/foss/editor/EditorStamp.rc APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/dc-editor-source.txt")
 target_include_directories(DungeonCraftEditorOpen PRIVATE "${CMAKE_SOURCE_DIR}")
 target_link_libraries(DungeonCraftEditorOpen PRIVATE dc-editor-model)
